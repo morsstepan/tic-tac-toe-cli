@@ -10,7 +10,7 @@ public enum Mark {
 
     private final char symbol;
 
-    Mark(char symbol) {
+    Mark(final char symbol) {
         this.symbol = symbol;
     }
 
