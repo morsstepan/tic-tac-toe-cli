@@ -1,7 +1,8 @@
 package com.amplimind.challenge.tictactoe.ui;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Mark;
+import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.service.StatsTracker;
 
 /**
  * Handles all console output for the Tic-Tac-Toe game.
@@ -32,8 +33,8 @@ public class ConsoleUI {
     /**
      * Displays the input prompt for user move.
      */
-    public void displayPrompt(final Mark currentPlayer) {
-        System.out.print(currentPlayer.symbol() + ": Please enter the position of your mark (Row:Column): ");
+    public void displayPrompt(final Player currentPlayer) {
+        System.out.print(currentPlayer.mark() + ": Please enter the position of your mark (Row:Column): ");
     }
 
     /**
@@ -48,10 +49,10 @@ public class ConsoleUI {
     /**
      * Displays the winner message.
      *
-     * @param mark the winning mark (X or O)
+     * @param player the winning mark (X or O)
      */
-    public void displayWinner(final Mark mark) {
-        System.out.println(mark.symbol() + " won. Press enter to start a new round");
+    public void displayWinner(final Player player) {
+        System.out.println(player.mark() + " won. Press enter to start a new round");
     }
 
     /**
@@ -61,10 +62,24 @@ public class ConsoleUI {
         System.out.println("Draw! Press enter to start a new round");
     }
 
+    /**
+     * Displays game statistics.
+     *
+     * @param stats the StatsTracker containing game statistics
+     */
+    public void displayStats(final StatsTracker stats) {
+        System.out.println("Stats:");
+        System.out.println("X wins: " + stats.getXWins());
+        System.out.println("O wins: " + stats.getOWins());
+        System.out.println("Press enter to remain…");
+    }
+
+    /**
+     * Clears the console screen that supports ANSI escape codes. (macOS, Linux)
+     */
     public void clearScreen() {
-        for (int i = 0; i < 50; i++) {
-            System.out.println();
-        }
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
 }
 

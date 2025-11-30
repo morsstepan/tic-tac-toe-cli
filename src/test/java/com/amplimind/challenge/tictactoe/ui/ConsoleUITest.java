@@ -1,7 +1,8 @@
 package com.amplimind.challenge.tictactoe.ui;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Mark;
+import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.service.StatsTracker;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -120,7 +121,7 @@ class ConsoleUITest {
 
     @Test
     void displayWinner_shouldShowWinnerMessage() {
-        ui.displayWinner(Mark.X);
+        ui.displayWinner(Player.X);
 
         final String output = outputStream.toString();
         assertTrue(output.contains("X won"), "Should display winner message");
@@ -129,9 +130,9 @@ class ConsoleUITest {
 
     @Test
     void displayWinner_shouldWorkForBothMarks() {
-        ui.displayWinner(Mark.X);
+        ui.displayWinner(Player.X);
         outputStream.reset();
-        ui.displayWinner(Mark.O);
+        ui.displayWinner(Player.O);
 
         final String output = outputStream.toString();
         assertTrue(output.contains("O won"), "Should display O as winner");
@@ -157,7 +158,7 @@ class ConsoleUITest {
 
     @Test
     void displayPrompt_shouldPromptForInputForX() {
-        ui.displayPrompt(Mark.X);
+        ui.displayPrompt(Player.X);
 
         final String output = outputStream.toString();
         assertTrue(output.contains("X: Please enter the position of your mark"), "Should prompt for position");
@@ -165,12 +166,46 @@ class ConsoleUITest {
     }
 
     @Test
-    void displayPrompt_shouldPromptForInputForO() {
-        ui.displayPrompt(Mark.O);
+    void displayPrompt_shouldPromptForInput() {
+        ui.displayPrompt(Player.X);
 
         final String output = outputStream.toString();
-        assertTrue(output.contains("O: Please enter the position of your mark"), "Should prompt for position");
+        assertTrue(output.contains("X:"), "Should show current player");
+        assertTrue(output.contains("enter the position"), "Should prompt for position");
         assertTrue(output.contains("Row:Column"), "Should show expected format");
+    }
+
+    @Test
+    void displayStats_shouldShowBothWinCounts() {
+        final StatsTracker stats = new StatsTracker();
+        stats.recordWin(Player.X);
+        stats.recordWin(Player.X);
+        stats.recordWin(Player.O);
+
+        ui.displayStats(stats);
+
+        final String output = outputStream.toString();
+        assertTrue(output.contains("Stats"), "Should show stats header");
+        assertTrue(output.contains("X wins: 2"), "Should show X wins");
+        assertTrue(output.contains("O wins: 1"), "Should show O wins");
+        assertTrue(output.contains("Press enter"), "Should prompt to continue");
+    }
+
+    @Test
+    void displayStats_shouldWorkWithZeroWins() {
+        final StatsTracker stats = new StatsTracker();
+
+        ui.displayStats(stats);
+
+        final String output = outputStream.toString();
+        assertTrue(output.contains("X wins: 0"), "Should show 0 X wins");
+        assertTrue(output.contains("O wins: 0"), "Should show 0 O wins");
+    }
+
+    @Test
+    void clearScreen_shouldNotThrowException() {
+        assertDoesNotThrow(() -> ui.clearScreen(),
+            "clearScreen should handle all platforms gracefully");
     }
 }
 

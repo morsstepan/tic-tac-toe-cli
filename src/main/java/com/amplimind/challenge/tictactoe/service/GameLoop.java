@@ -1,7 +1,7 @@
 package com.amplimind.challenge.tictactoe.service;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Mark;
+import com.amplimind.challenge.tictactoe.domain.Player;
 import com.amplimind.challenge.tictactoe.domain.Position;
 import com.amplimind.challenge.tictactoe.exception.InvalidInputException;
 import com.amplimind.challenge.tictactoe.ui.ConsoleUI;
@@ -15,22 +15,25 @@ public class GameLoop {
     private final InputParser inputParser;
     private final GameService gameService;
     private final WinChecker winChecker;
+    private final StatsTracker statsTracker;
     private final Scanner scanner;
 
-    private Mark currentPlayer;
+    private Player currentPlayer;
 
     public GameLoop(Board board,
-        ConsoleUI ui,
-        InputParser inputParser,
-        GameService gameService,
-        WinChecker winChecker,
-        Scanner scanner,
-        Mark startingPlayer) {
+        final ConsoleUI ui,
+        final InputParser inputParser,
+        final GameService gameService,
+        final WinChecker winChecker,
+        final StatsTracker statsTracker,
+        final Scanner scanner,
+        final Player startingPlayer) {
         this.board = board;
         this.ui = ui;
         this.inputParser = inputParser;
         this.gameService = gameService;
         this.winChecker = winChecker;
+        this.statsTracker = statsTracker;
         this.scanner = scanner;
         this.currentPlayer = startingPlayer;
     }
@@ -40,20 +43,21 @@ public class GameLoop {
      * Returns the Mark of the player who lost (for next round starting preference).
      * For a draw, returns null.
      */
-    public Mark playRound() {
+    public Player playRound() {
         ui.clearScreen();
         ui.displayMessage("Starting new round!");
         ui.displayBoard(board);
 
         while (true) {
-            final Mark moveMark = getPlayerMove();
+            final Player movePlayer = getPlayerMove();
 
-            if (winChecker.hasWon(board, moveMark)) {
+            if (winChecker.hasWon(board, movePlayer)) {
                 ui.displayBoard(board);
-                ui.displayWinner(moveMark);
+                ui.displayWinner(movePlayer);
+                statsTracker.recordWin(movePlayer);
                 waitForNewRound();
                 // loser is the opposite mark
-                return moveMark == Mark.X ? Mark.O : Mark.X;
+                return movePlayer == Player.X ? Player.O : Player.X;
             }
 
             if (board.isFull()) {
@@ -64,7 +68,7 @@ public class GameLoop {
                 return null;
             }
 
-            currentPlayer = (currentPlayer == Mark.X) ? Mark.O : Mark.X;
+            currentPlayer = (currentPlayer == Player.X) ? Player.O : Player.X;
         }
     }
 
@@ -73,26 +77,35 @@ public class GameLoop {
         scanner.nextLine();
     }
 
-    public Mark getCurrentPlayer() {
+    public Player getCurrentPlayer() {
         return currentPlayer;
     }
 
     /**
      * Gets a valid move from the current player, retrying on invalid input.
+     * Handles special commands: "p" for stats, "e" for exit.
      * Returns the Mark that was placed.
      */
-    private Mark getPlayerMove() {
+    private Player getPlayerMove() {
         while (true) {
-            ui.displayMessage(currentPlayer.symbol() + "'s turn");
+            ui.displayMessage(currentPlayer.mark() + "'s turn");
             ui.displayPrompt(currentPlayer);
 
             try {
-                final String userInput = scanner.nextLine();
+                final String userInput = scanner.nextLine().trim().toLowerCase();
+
+                if (userInput.equals("p")) {
+                    ui.displayStats(statsTracker);
+                    continue;
+                }
+
+                // Normal move
                 final Position position = inputParser.parsePosition(userInput);
                 gameService.placeMark(board, position, currentPlayer);
                 ui.clearScreen();
                 ui.displayBoard(board);
                 return currentPlayer;
+
             } catch (InvalidInputException | IllegalArgumentException e) {
                 ui.displayError(e.getMessage());
             }

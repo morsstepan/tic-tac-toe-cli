@@ -3,19 +3,19 @@ package com.amplimind.challenge.tictactoe.domain;
 /**
  * Represents a mark on the Tic Tac Toe board: X, O, or EMPTY.
  */
-public enum Mark {
+public enum Player {
     X('X'),
     O('O'),
     EMPTY(' ');
 
-    private final char symbol;
+    private final char mark;
 
-    Mark(final char symbol) {
-        this.symbol = symbol;
+    Player(final char mark) {
+        this.mark = mark;
     }
 
-    public char symbol() {
-        return symbol;
+    public char mark() {
+        return mark;
     }
 
     public boolean isEmpty() {
