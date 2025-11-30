@@ -1,6 +1,7 @@
 package com.amplimind.challenge.tictactoe.ui;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 
 /**
  * Handles all console output for the Tic-Tac-Toe game.
@@ -31,8 +32,8 @@ public class ConsoleUI {
     /**
      * Displays the input prompt for user move.
      */
-    public void displayPrompt() {
-        System.out.print("Enter position (Row:Column, e.g., 1:1): ");
+    public void displayPrompt(final Mark currentPlayer) {
+        System.out.print(currentPlayer.symbol() + ": Please enter the position of your mark (Row:Column): ");
     }
 
     /**
@@ -42,6 +43,28 @@ public class ConsoleUI {
      */
     public void displayError(String message) {
         System.out.println("Error! " + message);
+    }
+
+    /**
+     * Displays the winner message.
+     *
+     * @param mark the winning mark (X or O)
+     */
+    public void displayWinner(final Mark mark) {
+        System.out.println(mark.symbol() + " won. Press enter to start a new round");
+    }
+
+    /**
+     * Displays the draw message.
+     */
+    public void displayDraw() {
+        System.out.println("Draw! Press enter to start a new round");
+    }
+
+    public void clearScreen() {
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
     }
 }
 

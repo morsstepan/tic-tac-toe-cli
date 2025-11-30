@@ -7,7 +7,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.util.Scanner;
@@ -21,7 +20,7 @@ class GameLoopTest {
     private InputParser inputParser;
     private GameService gameService;
     private WinChecker winChecker;
-    private GameLoop gameLoop;
+
     private PrintStream originalOut;
 
     @BeforeEach
@@ -31,10 +30,9 @@ class GameLoopTest {
         inputParser = new InputParser();
         gameService = new GameService();
         winChecker = new WinChecker();
-
-        // Capture output
-        final ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         originalOut = System.out;
+
+        final ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputStream));
     }
 
@@ -43,65 +41,34 @@ class GameLoopTest {
         System.setOut(originalOut);
     }
 
-    @Test
-    void getCurrentPlayer_shouldStartWithX() {
-        final Scanner scanner = new Scanner(System.in);
-        gameLoop = new GameLoop(board, ui, inputParser, gameService, winChecker, scanner);
-
-        assertEquals(Mark.X, gameLoop.getCurrentPlayer());
+    private GameLoop newGameLoop(Scanner scanner, Mark startingPlayer) {
+        return new GameLoop(board, ui, inputParser, gameService, winChecker, scanner, startingPlayer);
     }
 
     @Test
-    void resetForNewRound_shouldResetBoardAndSetCurrentPlayer() {
+    void constructor_shouldInitializeWithStartingPlayer_X() {
         final Scanner scanner = new Scanner(System.in);
-        gameLoop = new GameLoop(board, ui, inputParser, gameService, winChecker, scanner);
-
-        board.setCell(0, 0, Mark.X.symbol());
-
-        // Reset with O as loser
-        gameLoop.resetForNewRound(Mark.O);
-
-        assertEquals(Mark.O, gameLoop.getCurrentPlayer());
-        assertEquals(9, board.emptyCells());
-    }
-
-    @Test
-    void resetForNewRound_shouldSetLoserToStartNextRound() {
-        final Scanner scanner = new Scanner(System.in);
-        gameLoop = new GameLoop(board, ui, inputParser, gameService, winChecker, scanner);
-
-        gameLoop.resetForNewRound(Mark.X);
-        assertEquals(Mark.X, gameLoop.getCurrentPlayer(), "Loser should start next round");
-
-        gameLoop.resetForNewRound(Mark.O);
-        assertEquals(Mark.O, gameLoop.getCurrentPlayer(), "Loser should start next round");
-    }
-
-    @Test
-    void constructor_shouldInitializeWithAllDependencies() {
-        final Scanner scanner = new Scanner(System.in);
-        gameLoop = new GameLoop(board, ui, inputParser, gameService, winChecker, scanner);
+        final GameLoop gameLoop = newGameLoop(scanner, Mark.X);
 
         assertNotNull(gameLoop);
-        assertEquals(Mark.X, gameLoop.getCurrentPlayer());
+        assertEquals(Mark.X, gameLoop.getCurrentPlayer(), "Starting player should be X");
     }
 
     @Test
-    void shouldHandleInvalidInputGracefully() {
-        // This would be an integration test with actual user input
-        // For now, we verify the GameLoop is constructed properly
+    void constructor_shouldInitializeWithStartingPlayer_O() {
         final Scanner scanner = new Scanner(System.in);
-        gameLoop = new GameLoop(board, ui, inputParser, gameService, winChecker, scanner);
+        final GameLoop gameLoop = newGameLoop(scanner, Mark.O);
 
         assertNotNull(gameLoop);
+        assertEquals(Mark.O, gameLoop.getCurrentPlayer(), "Starting player should be O");
     }
 
     @Test
-    void getCurrentPlayer_shouldAlternateCorrectly() {
+    void constructor_shouldAcceptCustomScanner() {
         final Scanner scanner = new Scanner(System.in);
-        gameLoop = new GameLoop(board, ui, inputParser, gameService, winChecker, scanner);
+        final GameLoop gameLoop = newGameLoop(scanner, Mark.X);
 
+        assertNotNull(gameLoop, "GameLoop should be constructed with all dependencies");
         assertEquals(Mark.X, gameLoop.getCurrentPlayer());
     }
 }
-

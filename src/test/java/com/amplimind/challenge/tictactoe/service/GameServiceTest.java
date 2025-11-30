@@ -94,7 +94,7 @@ class GameServiceTest {
             InvalidInputException.class,
             () -> gameService.placeMark(board, position, Mark.O)
         );
-        assertTrue(exception.getMessage().contains("occupied"));
+        assertTrue(exception.getMessage().contains("The inserted field is not valid. Try again"));
     }
 
     @Test
