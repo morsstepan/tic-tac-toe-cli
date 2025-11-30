@@ -1,0 +1,23 @@
+package com.amplimind.challenge.tictactoe.service;
+
+import com.amplimind.challenge.tictactoe.domain.Board;
+import com.amplimind.challenge.tictactoe.domain.Mark;
+import com.amplimind.challenge.tictactoe.domain.Position;
+import com.amplimind.challenge.tictactoe.exception.InvalidInputException;
+
+/**
+ * Encapsulates game operations on the Board.
+ */
+public class GameService {
+
+    public void placeMark(final Board board, final Position position, final Mark mark) {
+        if (board == null) {
+            throw new IllegalArgumentException("Board must not be null");
+        }
+        if (!board.isCellEmpty(position.row(), position.col())) {
+            throw new InvalidInputException("Cell already occupied");
+        }
+
+        board.setCell(position.row(), position.col(), mark.symbol());
+    }
+}

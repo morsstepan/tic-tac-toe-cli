@@ -23,5 +23,25 @@ public class ConsoleUI {
         System.out.print(boardRenderer.build(board));
         System.out.println();
     }
+
+    public void displayMessage(final String message) {
+        System.out.println(message);
+    }
+
+    /**
+     * Displays the input prompt for user move.
+     */
+    public void displayPrompt() {
+        System.out.print("Enter position (Row:Column, e.g., 1:1): ");
+    }
+
+    /**
+     * Displays an error message.
+     *
+     * @param message the error message
+     */
+    public void displayError(String message) {
+        System.out.println("Error! " + message);
+    }
 }
 
