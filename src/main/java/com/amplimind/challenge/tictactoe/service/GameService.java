@@ -15,7 +15,7 @@ public class GameService {
             throw new IllegalArgumentException("Board must not be null");
         }
         if (!board.isCellEmpty(position.row(), position.col())) {
-            throw new InvalidInputException("Cell already occupied");
+            throw new InvalidInputException("The inserted field is not valid. Try again:");
         }
 
         board.setCell(position.row(), position.col(), mark.symbol());

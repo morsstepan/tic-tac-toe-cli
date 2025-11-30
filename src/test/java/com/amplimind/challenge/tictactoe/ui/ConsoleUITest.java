@@ -1,6 +1,7 @@
 package com.amplimind.challenge.tictactoe.ui;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -115,6 +116,61 @@ class ConsoleUITest {
 
         final String output = outputStream.toString();
         assertTrue(output.contains(" X "), "Should format mark with spaces around it");
+    }
+
+    @Test
+    void displayWinner_shouldShowWinnerMessage() {
+        ui.displayWinner(Mark.X);
+
+        final String output = outputStream.toString();
+        assertTrue(output.contains("X won"), "Should display winner message");
+        assertTrue(output.contains("Press enter"), "Should prompt for new round");
+    }
+
+    @Test
+    void displayWinner_shouldWorkForBothMarks() {
+        ui.displayWinner(Mark.X);
+        outputStream.reset();
+        ui.displayWinner(Mark.O);
+
+        final String output = outputStream.toString();
+        assertTrue(output.contains("O won"), "Should display O as winner");
+    }
+
+    @Test
+    void displayDraw_shouldShowDrawMessage() {
+        ui.displayDraw();
+
+        final String output = outputStream.toString();
+        assertTrue(output.contains("Draw"), "Should display draw message");
+        assertTrue(output.contains("Press enter"), "Should prompt for new round");
+    }
+
+    @Test
+    void displayError_shouldPrefixWithErrorIndicator() {
+        ui.displayError("Test error");
+
+        final String output = outputStream.toString();
+        assertTrue(output.contains("Error!"), "Should prefix with Error!");
+        assertTrue(output.contains("Test error"), "Should include error message");
+    }
+
+    @Test
+    void displayPrompt_shouldPromptForInputForX() {
+        ui.displayPrompt(Mark.X);
+
+        final String output = outputStream.toString();
+        assertTrue(output.contains("X: Please enter the position of your mark"), "Should prompt for position");
+        assertTrue(output.contains("Row:Column"), "Should show expected format");
+    }
+
+    @Test
+    void displayPrompt_shouldPromptForInputForO() {
+        ui.displayPrompt(Mark.O);
+
+        final String output = outputStream.toString();
+        assertTrue(output.contains("O: Please enter the position of your mark"), "Should prompt for position");
+        assertTrue(output.contains("Row:Column"), "Should show expected format");
     }
 }
 

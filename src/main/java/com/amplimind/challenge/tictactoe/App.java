@@ -1,6 +1,7 @@
 package com.amplimind.challenge.tictactoe;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 import com.amplimind.challenge.tictactoe.service.GameLoop;
 import com.amplimind.challenge.tictactoe.service.GameService;
 import com.amplimind.challenge.tictactoe.service.InputParser;
@@ -28,18 +29,34 @@ public class App {
     }
 
     public static void main(String[] args) {
-        final App app = new App();
-        app.run();
+        new App().run();
     }
 
     private void run() {
         ui.displayMessage("=== Welcome to Tic-Tac-Toe! ===");
 
-        final GameLoop gameLoop = new GameLoop(board, ui, inputParser, gameService, winChecker, scanner);
-        gameLoop.playRound();
+        boolean playAgain = true;
+        Mark nextStarter = Mark.X;
+
+        while (playAgain) {
+            final GameLoop gameLoop = new GameLoop(
+                board, ui, inputParser, gameService, winChecker, scanner, nextStarter
+            );
+
+            final Mark loser = gameLoop.playRound();
+
+            ui.displayMessage("");
+            ui.displayMessage("Do you want to play again? (yes/no): ");
+            final String response = scanner.nextLine().trim().toLowerCase();
+            playAgain = response.startsWith("y");
+
+            if (playAgain) {
+                board.reset();
+                nextStarter = (loser != null) ? loser : Mark.X;
+            }
+        }
 
         ui.displayMessage("Thanks for playing!");
         scanner.close();
     }
 }
-

@@ -9,7 +9,6 @@ public final class InputValidator {
 
     private static final int MIN_POSITION = 1;
     private static final int MAX_POSITION = 3;
-    private static final String DELIMITER = ":";
 
     /**
      * Validates that input is not empty.

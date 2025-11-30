@@ -8,10 +8,6 @@ import com.amplimind.challenge.tictactoe.ui.ConsoleUI;
 
 import java.util.Scanner;
 
-/**
- * Manages the game loop: turn management, input handling, win checking.
- * Handles alternating between X and O players.
- */
 public class GameLoop {
 
     private final Board board;
@@ -23,21 +19,29 @@ public class GameLoop {
 
     private Mark currentPlayer;
 
-    public GameLoop(Board board, ConsoleUI ui, InputParser inputParser,
-                    GameService gameService, WinChecker winChecker, Scanner scanner) {
+    public GameLoop(Board board,
+        ConsoleUI ui,
+        InputParser inputParser,
+        GameService gameService,
+        WinChecker winChecker,
+        Scanner scanner,
+        Mark startingPlayer) {
         this.board = board;
         this.ui = ui;
         this.inputParser = inputParser;
         this.gameService = gameService;
         this.winChecker = winChecker;
         this.scanner = scanner;
-        this.currentPlayer = Mark.X;
+        this.currentPlayer = startingPlayer;
     }
 
     /**
      * Runs a single round of the game until someone wins or it's a draw.
+     * Returns the Mark of the player who lost (for next round starting preference).
+     * For a draw, returns null.
      */
-    public void playRound() {
+    public Mark playRound() {
+        ui.clearScreen();
         ui.displayMessage("Starting new round!");
         ui.displayBoard(board);
 
@@ -46,29 +50,27 @@ public class GameLoop {
 
             if (winChecker.hasWon(board, moveMark)) {
                 ui.displayBoard(board);
-                ui.displayMessage(moveMark.symbol() + " wins!");
-                return;
+                ui.displayWinner(moveMark);
+                waitForNewRound();
+                // loser is the opposite mark
+                return moveMark == Mark.X ? Mark.O : Mark.X;
             }
 
             if (board.isFull()) {
                 ui.displayBoard(board);
-                ui.displayMessage("It's a draw!");
-                return;
+                ui.displayDraw();
+                waitForNewRound();
+                // draw – no loser
+                return null;
             }
 
-            currentPlayer = currentPlayer == Mark.X ? Mark.O : Mark.X;
+            currentPlayer = (currentPlayer == Mark.X) ? Mark.O : Mark.X;
         }
     }
 
-    /**
-     * Resets the game state for a new round.
-     * Keeps the winner starting preference for the next round.
-     *
-     * @param loser the Mark of the player who lost the previous round
-     */
-    public void resetForNewRound(final Mark loser) {
-        board.reset();
-        currentPlayer = loser;
+    private void waitForNewRound() {
+        System.out.print("Press enter to start a new round...");
+        scanner.nextLine();
     }
 
     public Mark getCurrentPlayer() {
@@ -82,19 +84,18 @@ public class GameLoop {
     private Mark getPlayerMove() {
         while (true) {
             ui.displayMessage(currentPlayer.symbol() + "'s turn");
-            ui.displayPrompt();
+            ui.displayPrompt(currentPlayer);
 
             try {
                 final String userInput = scanner.nextLine();
                 final Position position = inputParser.parsePosition(userInput);
                 gameService.placeMark(board, position, currentPlayer);
+                ui.clearScreen();
                 ui.displayBoard(board);
                 return currentPlayer;
             } catch (InvalidInputException | IllegalArgumentException e) {
                 ui.displayError(e.getMessage());
-                // Loop continues to retry
             }
         }
     }
 }
-
