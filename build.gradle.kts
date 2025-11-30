@@ -1,5 +1,6 @@
 plugins {
     application
+    jacoco
 }
 
 repositories {
@@ -23,11 +24,42 @@ application {
     mainClass = "com.amplimind.challenge.tictactoe.App"
 }
 
-tasks.named<Test>("test") {
-    useJUnitPlatform()
+jacoco {
+    toolVersion = "0.8.14"
 }
 
-tasks.named<Jar>("jar") {
+
+tasks.test {
+    useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport) // report is always generated after tests run
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+        csv.required.set(false)
+    }
+}
+
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.test)
+    violationRules {
+        rule {
+            limit {
+                // Minimum code coverage of 70%
+                minimum = BigDecimal("0.70")
+            }
+        }
+    }
+}
+
+tasks.check {
+    dependsOn(tasks.jacocoTestCoverageVerification)
+}
+
+tasks.jar {
     manifest {
         attributes(
             "Main-Class" to application.mainClass.get()
