@@ -1,49 +1,45 @@
 package com.amplimind.challenge.tictactoe;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Mark;
-import com.amplimind.challenge.tictactoe.domain.Position;
-import com.amplimind.challenge.tictactoe.exception.InvalidInputException;
+import com.amplimind.challenge.tictactoe.service.GameLoop;
 import com.amplimind.challenge.tictactoe.service.GameService;
 import com.amplimind.challenge.tictactoe.service.InputParser;
+import com.amplimind.challenge.tictactoe.service.WinChecker;
 import com.amplimind.challenge.tictactoe.ui.ConsoleUI;
 
 import java.util.Scanner;
 
 public class App {
 
+    private final Board board;
+    private final ConsoleUI ui;
+    private final InputParser inputParser;
+    private final GameService gameService;
+    private final WinChecker winChecker;
+    private final Scanner scanner;
+
+    public App() {
+        this.board = new Board();
+        this.ui = new ConsoleUI();
+        this.inputParser = new InputParser();
+        this.gameService = new GameService();
+        this.winChecker = new WinChecker();
+        this.scanner = new Scanner(System.in);
+    }
+
     public static void main(String[] args) {
-        final Board board = new Board();
-        final ConsoleUI ui = new ConsoleUI();
-        final InputParser parser = new InputParser();
-        final GameService gameService = new GameService();
-        final Mark current = Mark.X;
+        final App app = new App();
+        app.run();
+    }
 
-        ui.displayMessage("Welcome to Tic-Tac-Toe!");
-        ui.displayBoard(board);
+    private void run() {
+        ui.displayMessage("=== Welcome to Tic-Tac-Toe! ===");
 
-        try (Scanner scanner = new Scanner(System.in)) {
-            boolean placed = false;
+        final GameLoop gameLoop = new GameLoop(board, ui, inputParser, gameService, winChecker, scanner);
+        gameLoop.playRound();
 
-            while (!placed) {
-                ui.displayPrompt();
-
-                if (!scanner.hasNextLine()) {
-                    ui.displayError("No input detected. Exiting.");
-                    return;
-                }
-
-                String input = scanner.nextLine();
-
-                try {
-                    final Position position = parser.parsePosition(input);
-                    gameService.placeMark(board, position, current);
-                    ui.displayBoard(board);
-                    placed = true;
-                } catch (InvalidInputException ex) {
-                    ui.displayError(ex.getMessage());
-                }
-            }
-        }
+        ui.displayMessage("Thanks for playing!");
+        scanner.close();
     }
 }
+

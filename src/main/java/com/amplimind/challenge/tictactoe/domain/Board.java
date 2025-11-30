@@ -44,7 +44,19 @@ public class Board {
         return count;
     }
 
+    public void reset() {
+        for (int r = 0; r < ROWS_SIZE; r++) {
+            for (int c = 0; c < COLS_SIZE; c++) {
+                grid[r][c] = ' ';
+            }
+        }
+    }
+
     public boolean isCellEmpty(final int row, final int col) {
         return grid[row][col] == ' ';
+    }
+
+    public boolean isFull() {
+        return emptyCells() == 0;
     }
 }
