@@ -1,7 +1,7 @@
 package com.amplimind.challenge.tictactoe.service;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Mark;
+import com.amplimind.challenge.tictactoe.domain.Player;
 import com.amplimind.challenge.tictactoe.ui.ConsoleUI;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -20,7 +20,7 @@ class GameLoopTest {
     private InputParser inputParser;
     private GameService gameService;
     private WinChecker winChecker;
-
+    private StatsTracker statsTracker;
     private PrintStream originalOut;
 
     @BeforeEach
@@ -30,6 +30,7 @@ class GameLoopTest {
         inputParser = new InputParser();
         gameService = new GameService();
         winChecker = new WinChecker();
+        statsTracker = new StatsTracker();
         originalOut = System.out;
 
         final ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
@@ -41,34 +42,34 @@ class GameLoopTest {
         System.setOut(originalOut);
     }
 
-    private GameLoop newGameLoop(Scanner scanner, Mark startingPlayer) {
-        return new GameLoop(board, ui, inputParser, gameService, winChecker, scanner, startingPlayer);
+    private GameLoop newGameLoop(final Scanner scanner, final Player startingPlayer) {
+        return new GameLoop(board, ui, inputParser, gameService, winChecker, statsTracker, scanner, startingPlayer);
     }
 
     @Test
     void constructor_shouldInitializeWithStartingPlayer_X() {
         final Scanner scanner = new Scanner(System.in);
-        final GameLoop gameLoop = newGameLoop(scanner, Mark.X);
+        final GameLoop gameLoop = newGameLoop(scanner, Player.X);
 
         assertNotNull(gameLoop);
-        assertEquals(Mark.X, gameLoop.getCurrentPlayer(), "Starting player should be X");
+        assertEquals(Player.X, gameLoop.getCurrentPlayer(), "Starting player should be X");
     }
 
     @Test
     void constructor_shouldInitializeWithStartingPlayer_O() {
         final Scanner scanner = new Scanner(System.in);
-        final GameLoop gameLoop = newGameLoop(scanner, Mark.O);
+        final GameLoop gameLoop = newGameLoop(scanner, Player.O);
 
         assertNotNull(gameLoop);
-        assertEquals(Mark.O, gameLoop.getCurrentPlayer(), "Starting player should be O");
+        assertEquals(Player.O, gameLoop.getCurrentPlayer(), "Starting player should be O");
     }
 
     @Test
     void constructor_shouldAcceptCustomScanner() {
         final Scanner scanner = new Scanner(System.in);
-        final GameLoop gameLoop = newGameLoop(scanner, Mark.X);
+        final GameLoop gameLoop = newGameLoop(scanner, Player.X);
 
         assertNotNull(gameLoop, "GameLoop should be constructed with all dependencies");
-        assertEquals(Mark.X, gameLoop.getCurrentPlayer());
+        assertEquals(Player.X, gameLoop.getCurrentPlayer());
     }
 }
