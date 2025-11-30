@@ -4,15 +4,12 @@ import com.amplimind.challenge.tictactoe.domain.Board;
 
 /**
  * Builds a textual representation of the Tic-Tac-Toe board for console display.
- *
  * Example *1, empty board:
- *
  *    |   |
  * -----------
  *    |   |
  * -----------
  *    |   |
- *
  * Example *2, grid with one Mark
  *    |   |
  * -----------
