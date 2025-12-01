@@ -1,7 +1,10 @@
-package com.amplimind.challenge.tictactoe.service;
+package com.amplimind.challenge.tictactoe.game;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.game.GameRunner;
+import com.amplimind.challenge.tictactoe.service.GameService;
+import com.amplimind.challenge.tictactoe.service.InputParser;
+import com.amplimind.challenge.tictactoe.service.StatsTracker;
+import com.amplimind.challenge.tictactoe.service.WinChecker;
 import com.amplimind.challenge.tictactoe.ui.ConsoleUI;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -78,5 +81,37 @@ class GameRunnerTest {
         final String output = outputStream.toString();
         assertTrue(output.contains("X won"));
         assertTrue(output.contains("Starting the new round..."));
+    }
+
+    @Test
+    void shouldShowStatsAndThenExit() {
+        final String input = "1:1\n2:1\n1:2\n2:2\n1:3\np\ne\n";
+        final Scanner scanner = new Scanner(input);
+
+        final GameRunner runner = new GameRunner(
+            board, ui, inputParser, gameService, winChecker, statsTracker, scanner);
+
+        runner.run();
+
+        final String output = outputStream.toString();
+        assertTrue(output.contains("X won"));
+        assertTrue(output.contains("X wins: 1"));
+        assertTrue(output.contains("O wins: 0"));
+        assertTrue(output.contains("Thanks for playing!"));
+    }
+
+    @Test
+    void shouldPlayOneRoundAndNotContinue() {
+        final String input = "1:1\n2:1\n1:2\n2:2\n1:3\ne\n";
+        final Scanner scanner = new Scanner(input);
+
+        final GameRunner runner = new GameRunner(
+            board, ui, inputParser, gameService, winChecker, statsTracker, scanner);
+
+        runner.run();
+
+        final String output = outputStream.toString();
+        assertTrue(output.contains("X won"));
+        assertTrue(output.contains("Thanks for playing!"));
     }
 }
