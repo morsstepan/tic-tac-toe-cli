@@ -6,7 +6,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ConsoleBoardBuilderTest {
 
@@ -75,8 +76,9 @@ class ConsoleBoardBuilderTest {
 
         int markTotal = 0;
         for (char c : rendered.toCharArray()) {
-            if (c == 'X' || c == 'O')
+            if (c == 'X' || c == 'O') {
                 markTotal++;
+            }
         }
         assertEquals(markCount, markTotal, "Should display exactly " + markCount + " marks");
     }
@@ -97,8 +99,9 @@ class ConsoleBoardBuilderTest {
 
         int separatorCount = 0;
         for (char c : firstRow.toCharArray()) {
-            if (c == '|')
+            if (c == '|') {
                 separatorCount++;
+            }
         }
         assertEquals(2, separatorCount, "Each row should have exactly 2 column separators");
     }

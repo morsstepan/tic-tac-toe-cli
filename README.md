@@ -68,6 +68,14 @@ Most logic is covered by focused unit tests, plus one integration test that exer
 
 The report will be available at `build/reports/jacoco/test/html/index.html`.
 
+### Code Quality
+
+To check for code style violations (Checkstyle):
+
+```bash
+./gradlew violations
+```
+
 ## Architecture & Design Notes 
 
 Before starting, I considered implementing this in Go (my go-to for CLI tools), but I chose Java to better demonstrate TDD and code quality patterns.

@@ -33,8 +33,9 @@ public class Board {
         int count = 0;
         for (Mark[] row : grid) {
             for (Mark cell : row) {
-                if (cell.isEmpty())
+                if (cell.isEmpty()) {
                     count++;
+                }
             }
         }
         return count;

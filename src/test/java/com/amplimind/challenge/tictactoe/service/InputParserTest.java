@@ -6,7 +6,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Tests for InputParser - parses and converts user input to Position.
@@ -25,15 +26,15 @@ class InputParserTest {
 
     @ParameterizedTest
     @CsvSource({
-        "1:1, 0, 0",  // top-left
-        "1:2, 0, 1",  // top-center
-        "1:3, 0, 2",  // top-right
-        "2:1, 1, 0",  // middle-left
-        "2:2, 1, 1",  // center
-        "2:3, 1, 2",  // middle-right
-        "3:1, 2, 0",  // bottom-left
-        "3:2, 2, 1",  // bottom-center
-        "3:3, 2, 2"   // bottom-right
+            "1:1, 0, 0", // top-left
+            "1:2, 0, 1", // top-center
+            "1:3, 0, 2", // top-right
+            "2:1, 1, 0", // middle-left
+            "2:2, 1, 1", // center
+            "2:3, 1, 2", // middle-right
+            "3:1, 2, 0", // bottom-left
+            "3:2, 2, 1", // bottom-center
+            "3:3, 2, 2" // bottom-right
     })
     void parsePosition_shouldConvertAllValidPositions(String input, int expectedRow, int expectedCol) {
         Position pos = parser.parsePosition(input);
@@ -91,4 +92,3 @@ class InputParserTest {
         assertEquals(1, pos.col());
     }
 }
-

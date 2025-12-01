@@ -1,6 +1,11 @@
+import se.bjurr.violations.gradle.plugin.ViolationConfig
+import se.bjurr.violations.lib.reports.Parser
+
 plugins {
     application
     jacoco
+    checkstyle
+    id("se.bjurr.violations.violations-gradle-plugin") version "4.1.2"
 }
 
 repositories {
@@ -73,3 +78,22 @@ tasks.jar {
     from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
 }
 
+tasks.register<se.bjurr.violations.gradle.plugin.ViolationsTask>("violations") {
+    dependsOn("checkstyleMain")
+    codeClimateFile.set(file("build/code-climate-file.json"))
+    violationsFile.set(file("build/violations-file.json"))
+    violations.set(listOf(
+        ViolationConfig().apply {
+            parser = Parser.CHECKSTYLE
+            folder = "."
+            pattern = ".*/checkstyle/.*\\.xml\$"
+            reporter = "Checkstyle"
+        }
+    ))
+}
+
+checkstyle {
+    toolVersion = "10.17.0"
+    configFile = file("config/checkstyle/checkstyle.xml")
+    isIgnoreFailures = true
+}

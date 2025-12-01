@@ -9,7 +9,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Tests for GameService - orchestrates game operations.
@@ -39,15 +42,15 @@ class GameServiceTest {
 
     @ParameterizedTest
     @CsvSource({
-        "0, 0, X",
-        "0, 1, O",
-        "0, 2, X",
-        "1, 0, O",
-        "1, 1, X",
-        "1, 2, O",
-        "2, 0, X",
-        "2, 1, O",
-        "2, 2, X"
+            "0, 0, X",
+            "0, 1, O",
+            "0, 2, X",
+            "1, 0, O",
+            "1, 1, X",
+            "1, 2, O",
+            "2, 0, X",
+            "2, 1, O",
+            "2, 2, X"
     })
     void placeMark_shouldPlaceMarkAtAllPositions(int row, int col, String markStr) {
         final Position position = new Position(row, col);
@@ -63,7 +66,7 @@ class GameServiceTest {
         final Position pos = new Position(0, 0);
 
         assertThrows(IllegalArgumentException.class,
-            () -> gameService.placeMark(null, pos, Mark.X));
+                () -> gameService.placeMark(null, pos, Mark.X));
     }
 
     @ParameterizedTest
@@ -73,7 +76,7 @@ class GameServiceTest {
         final Mark mark = Mark.valueOf(markStr);
 
         assertDoesNotThrow(() -> gameService.placeMark(board, position, mark),
-            "Should accept valid mark: " + mark);
+                "Should accept valid mark: " + mark);
     }
 
     @Test
@@ -82,7 +85,7 @@ class GameServiceTest {
         board.setCell(0, 0, Mark.X);
 
         assertThrows(InvalidInputException.class,
-            () -> gameService.placeMark(board, position, Mark.O));
+                () -> gameService.placeMark(board, position, Mark.O));
     }
 
     @Test
@@ -91,8 +94,8 @@ class GameServiceTest {
         board.setCell(1, 1, Mark.X);
 
         final InvalidInputException exception = assertThrows(
-            InvalidInputException.class,
-            () -> gameService.placeMark(board, position, Mark.O));
+                InvalidInputException.class,
+                () -> gameService.placeMark(board, position, Mark.O));
         assertTrue(exception.getMessage().contains("The inserted field is not valid. Try again"));
     }
 

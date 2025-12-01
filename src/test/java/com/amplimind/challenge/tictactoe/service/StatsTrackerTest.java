@@ -4,7 +4,7 @@ import com.amplimind.challenge.tictactoe.domain.Mark;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Tests for StatsTracker - verifies win tracking functionality.
@@ -117,4 +117,3 @@ class StatsTrackerTest {
         assertEquals(150, statsTracker.getTotalGamesWithWinner());
     }
 }
-
