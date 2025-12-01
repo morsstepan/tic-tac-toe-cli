@@ -28,6 +28,9 @@ jacoco {
     toolVersion = "0.8.14"
 }
 
+tasks.run {
+    standardInput = System.`in`
+}
 
 tasks.test {
     useJUnitPlatform()
@@ -48,8 +51,8 @@ tasks.jacocoTestCoverageVerification {
     violationRules {
         rule {
             limit {
-                // Minimum code coverage of 70%
-                minimum = BigDecimal("0.70")
+                // Minimum code coverage of 90%
+                minimum = BigDecimal("0.90")
             }
         }
     }

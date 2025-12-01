@@ -1,8 +1,7 @@
 package com.amplimind.challenge.tictactoe;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Player;
-import com.amplimind.challenge.tictactoe.service.GameLoop;
+import com.amplimind.challenge.tictactoe.game.GameRunner;
 import com.amplimind.challenge.tictactoe.service.GameService;
 import com.amplimind.challenge.tictactoe.service.InputParser;
 import com.amplimind.challenge.tictactoe.service.StatsTracker;
@@ -13,51 +12,18 @@ import java.util.Scanner;
 
 public class App {
 
-    private final Board board;
-    private final ConsoleUI ui;
-    private final InputParser inputParser;
-    private final GameService gameService;
-    private final WinChecker winChecker;
-    private final StatsTracker statsTracker;
-    private final Scanner scanner;
-
-    public App() {
-        this.board = new Board();
-        this.ui = new ConsoleUI();
-        this.inputParser = new InputParser();
-        this.gameService = new GameService();
-        this.winChecker = new WinChecker();
-        this.statsTracker = new StatsTracker();
-        this.scanner = new Scanner(System.in);
-    }
-
     public static void main(String[] args) {
-        new App().run();
-    }
+        final Board board = new Board();
+        final ConsoleUI ui = new ConsoleUI();
+        final InputParser inputParser = new InputParser();
+        final GameService gameService = new GameService();
+        final WinChecker winChecker = new WinChecker();
+        final StatsTracker statsTracker = new StatsTracker();
+        final Scanner scanner = new Scanner(System.in);
 
-    private void run() {
-        ui.displayMessage("=== Welcome to Tic-Tac-Toe! ===");
-        ui.displayMessage("(Press 'p' anytime to see stats, 'e' to exit)");
+        final GameRunner gameRunner = new GameRunner(
+            board, ui, inputParser, gameService, winChecker, statsTracker, scanner);
 
-        boolean playAgain = true;
-        Player nextStarter = Player.X;
-
-        while (playAgain) {
-            final GameLoop gameLoop = new GameLoop(
-                board, ui, inputParser, gameService, winChecker, statsTracker, scanner, nextStarter
-            );
-
-            final Player loser = gameLoop.playRound();
-
-            ui.displayMessage("");
-            ui.displayMessage("Do you want to play again? (yes/no): ");
-            final String response = scanner.nextLine().trim().toLowerCase();
-            playAgain = response.startsWith("y");
-
-            if (playAgain) {
-                board.reset();
-                nextStarter = (loser != null) ? loser : Player.X;
-            }
-        }
+        gameRunner.run();
     }
 }

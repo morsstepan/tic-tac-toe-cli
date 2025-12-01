@@ -125,7 +125,6 @@ class ConsoleUITest {
 
         final String output = outputStream.toString();
         assertTrue(output.contains("X won"), "Should display winner message");
-        assertTrue(output.contains("Press enter"), "Should prompt for new round");
     }
 
     @Test
@@ -143,8 +142,7 @@ class ConsoleUITest {
         ui.displayDraw();
 
         final String output = outputStream.toString();
-        assertTrue(output.contains("Draw"), "Should display draw message");
-        assertTrue(output.contains("Press enter"), "Should prompt for new round");
+        assertTrue(output.contains("It is a draw."), "Should display draw message");
     }
 
     @Test

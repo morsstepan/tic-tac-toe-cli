@@ -43,13 +43,8 @@ public final class InputValidator {
      */
     public void validateRange(final int row, final int col) {
         if (row < MIN_POSITION || row > MAX_POSITION ||
-            col < MIN_POSITION || col > MAX_POSITION) {
-            throw new InvalidInputException(
-                String.format(
-                    "Row and Column must be between %d and %d. You entered: %d:%d",
-                    MIN_POSITION, MAX_POSITION, row, col
-                )
-            );
+                col < MIN_POSITION || col > MAX_POSITION) {
+            throw new InvalidInputException("The inserted field is not valid. Try again:");
         }
     }
 
@@ -65,10 +60,8 @@ public final class InputValidator {
             return Integer.parseInt(value.trim());
         } catch (NumberFormatException ex) {
             throw new InvalidInputException(
-                "Row and Column must be numbers (e.g. 2:2)",
-                ex
-            );
+                    "Row and Column must be numbers (e.g. 2:2)",
+                    ex);
         }
     }
 }
-

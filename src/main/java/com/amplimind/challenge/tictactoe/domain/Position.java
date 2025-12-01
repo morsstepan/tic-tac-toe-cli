@@ -1,16 +1,17 @@
 package com.amplimind.challenge.tictactoe.domain;
 
+import com.amplimind.challenge.tictactoe.exception.InvalidInputException;
+
 /**
- * Represents a position on the Tic-Tac-Toe board.
- * 0-based coordinates (0-2 for both row and column).
+ * Position on the Tic-Tac-Toe board.
  */
 public record Position(int row, int col) {
     public Position {
         if (row < 0 || row > 2) {
-            throw new IllegalArgumentException("Row must be 0-2, got: " + row);
+            throw new InvalidInputException("Row must be 0-2, got: " + row);
         }
         if (col < 0 || col > 2) {
-            throw new IllegalArgumentException("Column must be 0-2, got: " + col);
+            throw new InvalidInputException("Column must be 0-2, got: " + col);
         }
     }
 }

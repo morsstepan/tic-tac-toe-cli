@@ -90,13 +90,5 @@ class InputParserTest {
         assertEquals(1, pos.row());
         assertEquals(1, pos.col());
     }
-
-    @Test
-    void parsePosition_shouldReturnPositionObject() {
-        Position pos = parser.parsePosition("1:1");
-
-        assertNotNull(pos);
-        assertTrue(pos instanceof Position);
-    }
 }
 

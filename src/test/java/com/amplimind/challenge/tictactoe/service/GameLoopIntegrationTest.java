@@ -1,7 +1,151 @@
 package com.amplimind.challenge.tictactoe.service;
 
-public class GameLoopIntegrationTest {
-    // Tests for playRound() itself would be closer to integration tests,
-    // because they require controlling Scanner input and verifying console output.
-    // Those tests are better placed in a higher-level integration test rather than here.
+import com.amplimind.challenge.tictactoe.domain.Board;
+import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.game.GameLoop;
+import com.amplimind.challenge.tictactoe.ui.ConsoleUI;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.util.Scanner;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class GameLoopIntegrationTest {
+
+    private Board board;
+    private ConsoleUI ui;
+    private InputParser inputParser;
+    private GameService gameService;
+    private WinChecker winChecker;
+    private StatsTracker statsTracker;
+    private ByteArrayOutputStream outputStream;
+
+    @BeforeEach
+    void setUp() {
+        board = new Board();
+        outputStream = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outputStream));
+
+        ui = new ConsoleUI();
+        inputParser = new InputParser();
+        gameService = new GameService();
+        winChecker = new WinChecker();
+        statsTracker = new StatsTracker();
+    }
+
+    @Test
+    void shouldPlayFullGameXWins() {
+        // X: 1:1, 1:2, 1:3
+        // O: 2:1, 2:2
+        final String input = "1:1\n2:1\n1:2\n2:2\n1:3\n";
+        final Scanner scanner = new Scanner(input);
+
+        final GameLoop gameLoop = new GameLoop(
+                board, ui, inputParser, gameService, winChecker, statsTracker, scanner, Player.X);
+
+        final Player loser = gameLoop.playRound();
+
+        assertEquals(Player.O, loser, "O should be the loser");
+        assertEquals(1, statsTracker.getXWins());
+        assertEquals(0, statsTracker.getOWins());
+        assertTrue(winChecker.hasWon(board, Player.X));
+    }
+
+    @Test
+    void shouldPlayFullGameOWins() {
+        // X: 1:1, 1:2, 2:3
+        // O: 3:1, 3:2, 3:3
+        final String input = "1:1\n3:1\n1:2\n3:2\n2:3\n3:3\n";
+        final Scanner scanner = new Scanner(input);
+
+        final GameLoop gameLoop = new GameLoop(
+                board, ui, inputParser, gameService, winChecker, statsTracker, scanner, Player.X);
+
+        final Player loser = gameLoop.playRound();
+
+        assertEquals(Player.X, loser, "X should be the loser");
+        assertEquals(0, statsTracker.getXWins());
+        assertEquals(1, statsTracker.getOWins());
+        assertTrue(winChecker.hasWon(board, Player.O));
+    }
+
+    @Test
+    void shouldHandleDraw() {
+        // Draw
+        // X O X
+        // X O X
+        // O X O
+        // 1:1 (X), 1:2 (O), 1:3 (X)
+        // 2:1 (O), 2:3 (X), 2:2 (O)
+        // 3:2 (X), 3:1 (O), 3:3 (X)
+
+        final String input = "1:1\n1:2\n1:3\n2:2\n2:1\n2:3\n3:2\n3:1\n3:3\n";
+        final Scanner scanner = new Scanner(input);
+
+        final GameLoop gameLoop = new GameLoop(
+                board, ui, inputParser, gameService, winChecker, statsTracker, scanner, Player.X);
+
+        final Player loser = gameLoop.playRound();
+
+        assertEquals(Player.EMPTY, loser, "Should return EMPTY enum for draw");
+        assertEquals(0, statsTracker.getXWins());
+        assertEquals(0, statsTracker.getOWins());
+        assertTrue(board.isFull());
+    }
+
+    @Test
+    void shouldHandleInvalidInputAndContinue() {
+        final String input = "24fds:invalid\n4:4\n1:1\n1:2\ne\n";
+        final Scanner scanner = new Scanner(input);
+
+        final GameLoop gameLoop = new GameLoop(
+                board, ui, inputParser, gameService, winChecker, statsTracker, scanner, Player.X);
+
+        final Player loser = gameLoop.playRound();
+
+        assertEquals(Player.EMPTY, loser);
+        assertTrue(gameLoop.shouldExit());
+        assertEquals(Player.X.mark(), board.getCell(0, 0));
+        assertEquals(Player.O.mark(), board.getCell(0, 1));
+    }
+
+    @Test
+    void shouldHandleOccupiedCellAndContinue() {
+        // X plays 1:1
+        // O tries 1:1 (occupied), then plays 1:2
+        // X plays 2:1
+        // O plays 2:2
+        // X plays 3:1 (wins)
+        String input = "1:1\n1:1\n1:2\n2:1\n2:2\n3:1\n";
+        Scanner scanner = new Scanner(input);
+
+        GameLoop gameLoop = new GameLoop(
+                board, ui, inputParser, gameService, winChecker, statsTracker, scanner, Player.X);
+
+        Player loser = gameLoop.playRound();
+
+        assertEquals(Player.O, loser, "O should be the loser");
+        assertTrue(winChecker.hasWon(board, Player.X));
+
+        String output = outputStream.toString();
+        assertTrue(output.contains("The inserted field is not valid"), "Should show error for occupied cell");
+    }
+
+    @Test
+    void shouldShowStatsAndContinue() {
+        final String input = "p\n1:1\ne\n";
+        final Scanner scanner = new Scanner(input);
+
+        final GameLoop gameLoop = new GameLoop(
+                board, ui, inputParser, gameService, winChecker, statsTracker, scanner, Player.X);
+
+        gameLoop.playRound();
+
+        final String output = outputStream.toString();
+        assertTrue(output.contains("Stats:"), "Output should contain stats");
+        assertEquals('X', board.getCell(0, 0));
+    }
 }

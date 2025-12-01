@@ -5,7 +5,7 @@ import com.amplimind.challenge.tictactoe.domain.Player;
 import com.amplimind.challenge.tictactoe.service.StatsTracker;
 
 /**
- * Handles all console output for the Tic-Tac-Toe game.
+ * Console output for the Tic-Tac-Toe game.
  */
 public class ConsoleUI {
 
@@ -20,7 +20,7 @@ public class ConsoleUI {
      *
      * @param board the Tic-Tac-Toe board to display
      */
-    public void displayBoard(Board board) {
+    public void displayBoard(final Board board) {
         System.out.println();
         System.out.print(boardRenderer.build(board));
         System.out.println();
@@ -30,36 +30,20 @@ public class ConsoleUI {
         System.out.println(message);
     }
 
-    /**
-     * Displays the input prompt for user move.
-     */
     public void displayPrompt(final Player currentPlayer) {
         System.out.print(currentPlayer.mark() + ": Please enter the position of your mark (Row:Column): ");
     }
 
-    /**
-     * Displays an error message.
-     *
-     * @param message the error message
-     */
-    public void displayError(String message) {
+    public void displayError(final String message) {
         System.out.println("Error! " + message);
     }
 
-    /**
-     * Displays the winner message.
-     *
-     * @param player the winning mark (X or O)
-     */
     public void displayWinner(final Player player) {
-        System.out.println(player.mark() + " won. Press enter to start a new round");
+        System.out.println(player.mark() + " won.");
     }
 
-    /**
-     * Displays the draw message.
-     */
     public void displayDraw() {
-        System.out.println("Draw! Press enter to start a new round");
+        System.out.println("It is a draw.");
     }
 
     /**

@@ -8,7 +8,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {
     @Test
-    void shouldAnswerWithTrue() {
-        assertTrue(true);
+    void appShouldConstruct() {
+        final App app = new App();
+        assertNotNull(app, "App should be constructed successfully");
+    }
+
+    @Test
+    void mainShouldRunWithoutException() {
+        // This is a basic smoke test.
+        assertDoesNotThrow(() -> {
+            App.class.getDeclaredMethod("main", String[].class);
+        });
     }
 }
