@@ -5,25 +5,29 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PositionTest {
 
     @ParameterizedTest
     @CsvSource({
-        "0, 0",
-        "0, 1",
-        "0, 2",
-        "1, 0",
-        "1, 1",
-        "1, 2",
-        "2, 0",
-        "2, 1",
-        "2, 2"
+            "0, 0",
+            "0, 1",
+            "0, 2",
+            "1, 0",
+            "1, 1",
+            "1, 2",
+            "2, 0",
+            "2, 1",
+            "2, 2"
     })
     void constructor_shouldAcceptAllValidCoordinates(int row, int col) {
         assertDoesNotThrow(() -> new Position(row, col),
-            "Should accept valid position: (" + row + "," + col + ")");
+                "Should accept valid position: (" + row + "," + col + ")");
     }
 
     @Test
@@ -77,4 +81,3 @@ class PositionTest {
         assertTrue(str.contains("1"), "Should include row coordinate");
     }
 }
-

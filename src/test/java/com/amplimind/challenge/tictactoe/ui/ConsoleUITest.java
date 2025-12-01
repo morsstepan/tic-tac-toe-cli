@@ -12,7 +12,9 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ConsoleUITest {
 
@@ -75,10 +77,12 @@ class ConsoleUITest {
         int oCount = 0;
 
         for (char c : output.toCharArray()) {
-            if (c == 'X')
+            if (c == 'X') {
                 xCount++;
-            if (c == 'O')
+            }
+            if (c == 'O') {
                 oCount++;
+            }
         }
 
         assertEquals(5, xCount, "Should display 5 X marks");
@@ -102,8 +106,9 @@ class ConsoleUITest {
         final String output = outputStream.toString();
         int totalMarks = 0;
         for (char c : output.toCharArray()) {
-            if (c == 'X' || c == 'O')
+            if (c == 'X' || c == 'O') {
                 totalMarks++;
+            }
         }
         assertEquals(markCount, totalMarks, "Should display " + markCount + " marks");
     }
