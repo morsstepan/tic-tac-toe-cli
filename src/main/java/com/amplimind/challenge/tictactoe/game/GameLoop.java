@@ -1,7 +1,7 @@
 package com.amplimind.challenge.tictactoe.game;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 import com.amplimind.challenge.tictactoe.domain.Position;
 import com.amplimind.challenge.tictactoe.exception.InvalidInputException;
 import com.amplimind.challenge.tictactoe.service.GameService;
@@ -24,7 +24,7 @@ public class GameLoop {
     private final StatsTracker statsTracker;
     private final Scanner scanner;
 
-    private Player currentPlayer;
+    private Mark currentMark;
     private boolean shouldExit = false;
 
     public GameLoop(
@@ -35,7 +35,7 @@ public class GameLoop {
         final WinChecker winChecker,
         final StatsTracker statsTracker,
         final Scanner scanner,
-        final Player startingPlayer) {
+        final Mark startingMark) {
         this.board = board;
         this.ui = ui;
         this.inputParser = inputParser;
@@ -43,38 +43,38 @@ public class GameLoop {
         this.winChecker = winChecker;
         this.statsTracker = statsTracker;
         this.scanner = scanner;
-        this.currentPlayer = startingPlayer;
+        this.currentMark = startingMark;
     }
 
     /**
      * Plays a single round of the game until someone wins or it's a draw.
      */
-    public Player playRound() {
+    public Mark playRound() {
         ui.clearScreen();
         ui.displayMessage("Starting the new round...");
         ui.displayBoard(board);
 
         while (true) {
-            final Player movePlayer = getPlayerMove();
+            final Mark moveMark = getPlayerMove();
 
             if (shouldExit) {
-                return Player.EMPTY;
+                return Mark.EMPTY;
             }
 
-            if (winChecker.hasWon(board, movePlayer)) {
+            if (winChecker.hasWon(board, moveMark)) {
                 ui.displayBoard(board);
-                ui.displayWinner(movePlayer);
-                statsTracker.recordWin(movePlayer);
-                return movePlayer.opponent();
+                ui.displayWinner(moveMark);
+                statsTracker.recordWin(moveMark);
+                return moveMark.opponent();
             }
 
             if (board.isFull()) {
                 ui.displayBoard(board);
                 ui.displayDraw();
-                return Player.EMPTY;
+                return Mark.EMPTY;
             }
 
-            currentPlayer = currentPlayer.opponent();
+            currentMark = currentMark.opponent();
         }
     }
 
@@ -85,10 +85,10 @@ public class GameLoop {
     /**
      * Gets a valid move from the current player, retrying on invalid input.
      */
-    private Player getPlayerMove() {
+    private Mark getPlayerMove() {
         while (true) {
-            ui.displayMessage(currentPlayer.mark() + "'s turn");
-            ui.displayPrompt(currentPlayer);
+            ui.displayMessage(currentMark.mark() + "'s turn");
+            ui.displayPrompt(currentMark);
 
             try {
                 final String userInput = scanner.nextLine().trim().toLowerCase();
@@ -100,14 +100,14 @@ public class GameLoop {
 
                 if (userInput.equals("e")) {
                     shouldExit = true;
-                    return Player.EMPTY;
+                    return Mark.EMPTY;
                 }
 
                 final Position position = inputParser.parsePosition(userInput);
-                gameService.placeMark(board, position, currentPlayer);
+                gameService.placeMark(board, position, currentMark);
                 ui.clearScreen();
                 ui.displayBoard(board);
-                return currentPlayer;
+                return currentMark;
 
             } catch (InvalidInputException e) {
                 ui.displayError(e.getMessage());

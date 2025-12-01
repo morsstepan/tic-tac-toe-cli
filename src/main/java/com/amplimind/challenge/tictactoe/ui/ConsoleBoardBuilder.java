@@ -25,7 +25,9 @@ public final class ConsoleBoardBuilder {
 
     /*
      * Builds the string representation of the board.
+     *
      * @param board the Tic-Tac-Toe board
+     *
      * @return the string representation of the board
      */
     public String build(final Board board) {
@@ -44,7 +46,7 @@ public final class ConsoleBoardBuilder {
     private void appendRow(StringBuilder sb, Board board, int row) {
         for (int c = 0; c < board.getCols(); c++) {
             sb.append(CELL_EMPTY);
-            sb.append(board.getCell(row, c));
+            sb.append(board.getCell(row, c).mark());
             sb.append(CELL_EMPTY);
 
             if (c < board.getCols() - 1) {

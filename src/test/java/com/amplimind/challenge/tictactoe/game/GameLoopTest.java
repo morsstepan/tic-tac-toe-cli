@@ -1,7 +1,7 @@
 package com.amplimind.challenge.tictactoe.game;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 import com.amplimind.challenge.tictactoe.service.GameService;
 import com.amplimind.challenge.tictactoe.service.InputParser;
 import com.amplimind.challenge.tictactoe.service.StatsTracker;
@@ -47,7 +47,7 @@ class GameLoopTest {
     }
 
     private GameLoop newGameLoop(final Scanner scanner) {
-        return new GameLoop(board, ui, inputParser, gameService, winChecker, statsTracker, scanner, Player.X);
+        return new GameLoop(board, ui, inputParser, gameService, winChecker, statsTracker, scanner, Mark.X);
     }
 
     @Test

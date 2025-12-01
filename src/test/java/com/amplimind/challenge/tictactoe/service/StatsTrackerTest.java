@@ -1,6 +1,6 @@
 package com.amplimind.challenge.tictactoe.service;
 
-import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,7 +26,7 @@ class StatsTrackerTest {
 
     @Test
     void recordWin_shouldIncrementXWins() {
-        statsTracker.recordWin(Player.X);
+        statsTracker.recordWin(Mark.X);
 
         assertEquals(1, statsTracker.getXWins());
         assertEquals(0, statsTracker.getOWins());
@@ -34,7 +34,7 @@ class StatsTrackerTest {
 
     @Test
     void recordWin_shouldIncrementOWins() {
-        statsTracker.recordWin(Player.O);
+        statsTracker.recordWin(Mark.O);
 
         assertEquals(0, statsTracker.getXWins());
         assertEquals(1, statsTracker.getOWins());
@@ -42,28 +42,28 @@ class StatsTrackerTest {
 
     @Test
     void recordWin_shouldIncrementMultipleXWins() {
-        statsTracker.recordWin(Player.X);
-        statsTracker.recordWin(Player.X);
-        statsTracker.recordWin(Player.X);
+        statsTracker.recordWin(Mark.X);
+        statsTracker.recordWin(Mark.X);
+        statsTracker.recordWin(Mark.X);
 
         assertEquals(3, statsTracker.getXWins());
     }
 
     @Test
     void recordWin_shouldIncrementMultipleOWins() {
-        statsTracker.recordWin(Player.O);
-        statsTracker.recordWin(Player.O);
+        statsTracker.recordWin(Mark.O);
+        statsTracker.recordWin(Mark.O);
 
         assertEquals(2, statsTracker.getOWins());
     }
 
     @Test
     void recordWin_shouldTrackBothPlayers() {
-        statsTracker.recordWin(Player.X);
-        statsTracker.recordWin(Player.O);
-        statsTracker.recordWin(Player.X);
-        statsTracker.recordWin(Player.O);
-        statsTracker.recordWin(Player.X);
+        statsTracker.recordWin(Mark.X);
+        statsTracker.recordWin(Mark.O);
+        statsTracker.recordWin(Mark.X);
+        statsTracker.recordWin(Mark.O);
+        statsTracker.recordWin(Mark.X);
 
         assertEquals(3, statsTracker.getXWins());
         assertEquals(2, statsTracker.getOWins());
@@ -71,7 +71,7 @@ class StatsTrackerTest {
 
     @Test
     void recordWin_shouldIgnoreEmptyMark() {
-        statsTracker.recordWin(Player.EMPTY);
+        statsTracker.recordWin(Mark.EMPTY);
 
         assertEquals(0, statsTracker.getXWins());
         assertEquals(0, statsTracker.getOWins());
@@ -79,9 +79,9 @@ class StatsTrackerTest {
 
     @Test
     void reset_shouldResetAllStats() {
-        statsTracker.recordWin(Player.X);
-        statsTracker.recordWin(Player.O);
-        statsTracker.recordWin(Player.X);
+        statsTracker.recordWin(Mark.X);
+        statsTracker.recordWin(Mark.O);
+        statsTracker.recordWin(Mark.X);
 
         statsTracker.reset();
 
@@ -91,9 +91,9 @@ class StatsTrackerTest {
 
     @Test
     void getTotalGamesWithWinner_shouldReturnSumOfWins() {
-        statsTracker.recordWin(Player.X);
-        statsTracker.recordWin(Player.O);
-        statsTracker.recordWin(Player.X);
+        statsTracker.recordWin(Mark.X);
+        statsTracker.recordWin(Mark.O);
+        statsTracker.recordWin(Mark.X);
 
         assertEquals(3, statsTracker.getTotalGamesWithWinner());
     }
@@ -106,10 +106,10 @@ class StatsTrackerTest {
     @Test
     void recordWin_shouldHandleLargeNumbers() {
         for (int i = 0; i < 100; i++) {
-            statsTracker.recordWin(Player.X);
+            statsTracker.recordWin(Mark.X);
         }
         for (int i = 0; i < 50; i++) {
-            statsTracker.recordWin(Player.O);
+            statsTracker.recordWin(Mark.O);
         }
 
         assertEquals(100, statsTracker.getXWins());

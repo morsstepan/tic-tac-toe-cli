@@ -1,6 +1,6 @@
 package com.amplimind.challenge.tictactoe.service;
 
-import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 
 /**
  * Tracks game statistics
@@ -20,10 +20,10 @@ public class StatsTracker {
      *
      * @param winner the winning mark (X or O)
      */
-    public void recordWin(final Player winner) {
-        if (winner == Player.X) {
+    public void recordWin(final Mark winner) {
+        if (winner == Mark.X) {
             xWins++;
-        } else if (winner == Player.O) {
+        } else if (winner == Mark.O) {
             oWins++;
         }
     }

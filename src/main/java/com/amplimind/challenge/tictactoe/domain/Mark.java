@@ -1,16 +1,16 @@
 package com.amplimind.challenge.tictactoe.domain;
 
 /**
- * Player (mark) on the Tic Tac Toe board: X, O, or EMPTY.
+ * Mark (player) on the Tic Tac Toe board: X, O, or EMPTY.
  */
-public enum Player {
+public enum Mark {
     X('X'),
     O('O'),
     EMPTY(' ');
 
     private final char mark;
 
-    Player(final char mark) {
+    Mark(final char mark) {
         this.mark = mark;
     }
 
@@ -22,7 +22,7 @@ public enum Player {
         return this == EMPTY;
     }
 
-    public Player opponent() {
+    public Mark opponent() {
         if (this == X) {
             return O;
         }

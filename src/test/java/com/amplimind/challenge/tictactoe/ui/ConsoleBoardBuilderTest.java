@@ -1,6 +1,7 @@
 package com.amplimind.challenge.tictactoe.ui;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -16,8 +17,7 @@ class ConsoleBoardBuilderTest {
 
         final String builded = builder.build(board);
 
-        final String expected =
-            "   |   |   " + System.lineSeparator() +
+        final String expected = "   |   |   " + System.lineSeparator() +
                 "-----------" + System.lineSeparator() +
                 "   |   |   " + System.lineSeparator() +
                 "-----------" + System.lineSeparator() +
@@ -29,21 +29,20 @@ class ConsoleBoardBuilderTest {
     @Test
     void buildsFullBoardCorrectly() {
         final Board board = new Board();
-        board.setCell(0, 0, 'X');
-        board.setCell(0, 1, 'O');
-        board.setCell(0, 2, 'X');
-        board.setCell(1, 0, 'O');
-        board.setCell(1, 1, 'X');
-        board.setCell(1, 2, 'O');
-        board.setCell(2, 0, 'X');
-        board.setCell(2, 1, 'O');
-        board.setCell(2, 2, 'X');
+        board.setCell(0, 0, Mark.X);
+        board.setCell(0, 1, Mark.O);
+        board.setCell(0, 2, Mark.X);
+        board.setCell(1, 0, Mark.O);
+        board.setCell(1, 1, Mark.X);
+        board.setCell(1, 2, Mark.O);
+        board.setCell(2, 0, Mark.X);
+        board.setCell(2, 1, Mark.O);
+        board.setCell(2, 2, Mark.X);
         final ConsoleBoardBuilder builder = new ConsoleBoardBuilder();
 
         final String builded = builder.build(board);
 
-        final String expected =
-            " X | O | X " + System.lineSeparator() +
+        final String expected = " X | O | X " + System.lineSeparator() +
                 "-----------" + System.lineSeparator() +
                 " O | X | O " + System.lineSeparator() +
                 "-----------" + System.lineSeparator() +
@@ -56,10 +55,10 @@ class ConsoleBoardBuilderTest {
     @ValueSource(ints = { 1, 2, 3, 4, 5, 6 })
     void shouldFormatBoardConsistentlyWithVaryingMarks(int markCount) {
         final Board board = new Board();
-        char mark = 'X';
+        Mark mark = Mark.X;
         for (int i = 0; i < markCount; i++) {
             board.setCell(i / 3, i % 3, mark);
-            mark = (mark == 'X') ? 'O' : 'X';
+            mark = (mark == Mark.X) ? Mark.O : Mark.X;
         }
         final ConsoleBoardBuilder builder = new ConsoleBoardBuilder();
 
@@ -85,9 +84,9 @@ class ConsoleBoardBuilderTest {
     @Test
     void shouldMaintainConsistentCellSpacing() {
         final Board board = new Board();
-        board.setCell(0, 0, 'X');
-        board.setCell(0, 1, 'O');
-        board.setCell(0, 2, 'X');
+        board.setCell(0, 0, Mark.X);
+        board.setCell(0, 1, Mark.O);
+        board.setCell(0, 2, Mark.X);
         final ConsoleBoardBuilder builder = new ConsoleBoardBuilder();
 
         final String rendered = builder.build(board);
@@ -104,8 +103,3 @@ class ConsoleBoardBuilderTest {
         assertEquals(2, separatorCount, "Each row should have exactly 2 column separators");
     }
 }
-
-
-
-
-
