@@ -48,8 +48,8 @@ tasks.jacocoTestCoverageVerification {
     violationRules {
         rule {
             limit {
-                // Minimum code coverage of 70%
-                minimum = BigDecimal("0.70")
+                // Minimum code coverage of 90%
+                minimum = BigDecimal("0.90")
             }
         }
     }

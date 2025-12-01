@@ -1,15 +1,21 @@
-package com.amplimind.challenge.tictactoe.service;
+package com.amplimind.challenge.tictactoe.game;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
 import com.amplimind.challenge.tictactoe.domain.Player;
 import com.amplimind.challenge.tictactoe.domain.Position;
 import com.amplimind.challenge.tictactoe.exception.InvalidInputException;
+import com.amplimind.challenge.tictactoe.service.GameService;
+import com.amplimind.challenge.tictactoe.service.InputParser;
+import com.amplimind.challenge.tictactoe.service.StatsTracker;
+import com.amplimind.challenge.tictactoe.service.WinChecker;
 import com.amplimind.challenge.tictactoe.ui.ConsoleUI;
 
 import java.util.Scanner;
 
+/**
+ * The main loop for a single round of game.
+ */
 public class GameLoop {
-
     private final Board board;
     private final ConsoleUI ui;
     private final InputParser inputParser;
@@ -19,8 +25,10 @@ public class GameLoop {
     private final Scanner scanner;
 
     private Player currentPlayer;
+    private boolean shouldExit = false;
 
-    public GameLoop(Board board,
+    public GameLoop(
+        final Board board,
         final ConsoleUI ui,
         final InputParser inputParser,
         final GameService gameService,
@@ -39,52 +47,43 @@ public class GameLoop {
     }
 
     /**
-     * Runs a single round of the game until someone wins or it's a draw.
-     * Returns the Mark of the player who lost (for next round starting preference).
-     * For a draw, returns null.
+     * Plays a single round of the game until someone wins or it's a draw.
      */
     public Player playRound() {
         ui.clearScreen();
-        ui.displayMessage("Starting new round!");
+        ui.displayMessage("Starting the new round...");
         ui.displayBoard(board);
 
         while (true) {
             final Player movePlayer = getPlayerMove();
 
+            if (shouldExit) {
+                return Player.EMPTY;
+            }
+
             if (winChecker.hasWon(board, movePlayer)) {
                 ui.displayBoard(board);
                 ui.displayWinner(movePlayer);
                 statsTracker.recordWin(movePlayer);
-                waitForNewRound();
-                // loser is the opposite mark
-                return movePlayer == Player.X ? Player.O : Player.X;
+                return movePlayer.opponent();
             }
 
             if (board.isFull()) {
                 ui.displayBoard(board);
                 ui.displayDraw();
-                waitForNewRound();
-                // draw – no loser
-                return null;
+                return Player.EMPTY;
             }
 
-            currentPlayer = (currentPlayer == Player.X) ? Player.O : Player.X;
+            currentPlayer = currentPlayer.opponent();
         }
     }
 
-    private void waitForNewRound() {
-        System.out.print("Press enter to start a new round...");
-        scanner.nextLine();
-    }
-
-    public Player getCurrentPlayer() {
-        return currentPlayer;
+    public boolean shouldExit() {
+        return shouldExit;
     }
 
     /**
      * Gets a valid move from the current player, retrying on invalid input.
-     * Handles special commands: "p" for stats, "e" for exit.
-     * Returns the Mark that was placed.
      */
     private Player getPlayerMove() {
         while (true) {
@@ -99,14 +98,18 @@ public class GameLoop {
                     continue;
                 }
 
-                // Normal move
+                if (userInput.equals("e")) {
+                    shouldExit = true;
+                    return Player.EMPTY;
+                }
+
                 final Position position = inputParser.parsePosition(userInput);
                 gameService.placeMark(board, position, currentPlayer);
                 ui.clearScreen();
                 ui.displayBoard(board);
                 return currentPlayer;
 
-            } catch (InvalidInputException | IllegalArgumentException e) {
+            } catch (InvalidInputException e) {
                 ui.displayError(e.getMessage());
             }
         }

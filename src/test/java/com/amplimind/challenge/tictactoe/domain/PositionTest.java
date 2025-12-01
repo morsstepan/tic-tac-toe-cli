@@ -1,5 +1,6 @@
 package com.amplimind.challenge.tictactoe.domain;
 
+import com.amplimind.challenge.tictactoe.exception.InvalidInputException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -35,27 +36,27 @@ class PositionTest {
 
     @Test
     void constructor_shouldThrowWhenRowNegative() {
-        assertThrows(IllegalArgumentException.class, () -> new Position(-1, 0));
+        assertThrows(InvalidInputException.class, () -> new Position(-1, 0));
     }
 
     @Test
     void constructor_shouldThrowWhenRowTooHigh() {
-        assertThrows(IllegalArgumentException.class, () -> new Position(3, 0));
+        assertThrows(InvalidInputException.class, () -> new Position(3, 0));
     }
 
     @Test
     void constructor_shouldThrowWhenColNegative() {
-        assertThrows(IllegalArgumentException.class, () -> new Position(0, -1));
+        assertThrows(InvalidInputException.class, () -> new Position(0, -1));
     }
 
     @Test
     void constructor_shouldThrowWhenColTooHigh() {
-        assertThrows(IllegalArgumentException.class, () -> new Position(0, 3));
+        assertThrows(InvalidInputException.class, () -> new Position(0, 3));
     }
 
     @Test
     void constructor_shouldThrowWhenBothOutOfBounds() {
-        assertThrows(IllegalArgumentException.class, () -> new Position(5, 5));
+        assertThrows(InvalidInputException.class, () -> new Position(5, 5));
     }
 
     @Test

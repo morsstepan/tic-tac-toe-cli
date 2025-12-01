@@ -131,7 +131,6 @@ class WinCheckerTest {
     void hasWon_shouldReturnFalseForIncompleteRow() {
         board.setCell(0, 0, Player.X.mark());
         board.setCell(0, 1, Player.X.mark());
-        // Missing (0, 2)
 
         assertFalse(winChecker.hasWon(board, Player.X));
     }

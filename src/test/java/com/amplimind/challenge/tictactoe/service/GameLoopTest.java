@@ -2,6 +2,7 @@ package com.amplimind.challenge.tictactoe.service;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
 import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.game.GameLoop;
 import com.amplimind.challenge.tictactoe.ui.ConsoleUI;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,34 +43,33 @@ class GameLoopTest {
         System.setOut(originalOut);
     }
 
-    private GameLoop newGameLoop(final Scanner scanner, final Player startingPlayer) {
-        return new GameLoop(board, ui, inputParser, gameService, winChecker, statsTracker, scanner, startingPlayer);
-    }
-
-    @Test
-    void constructor_shouldInitializeWithStartingPlayer_X() {
-        final Scanner scanner = new Scanner(System.in);
-        final GameLoop gameLoop = newGameLoop(scanner, Player.X);
-
-        assertNotNull(gameLoop);
-        assertEquals(Player.X, gameLoop.getCurrentPlayer(), "Starting player should be X");
-    }
-
-    @Test
-    void constructor_shouldInitializeWithStartingPlayer_O() {
-        final Scanner scanner = new Scanner(System.in);
-        final GameLoop gameLoop = newGameLoop(scanner, Player.O);
-
-        assertNotNull(gameLoop);
-        assertEquals(Player.O, gameLoop.getCurrentPlayer(), "Starting player should be O");
+    private GameLoop newGameLoop(final Scanner scanner) {
+        return new GameLoop(board, ui, inputParser, gameService, winChecker, statsTracker, scanner, Player.X);
     }
 
     @Test
     void constructor_shouldAcceptCustomScanner() {
         final Scanner scanner = new Scanner(System.in);
-        final GameLoop gameLoop = newGameLoop(scanner, Player.X);
+        final GameLoop gameLoop = newGameLoop(scanner);
 
         assertNotNull(gameLoop, "GameLoop should be constructed with all dependencies");
-        assertEquals(Player.X, gameLoop.getCurrentPlayer());
+    }
+
+    @Test
+    void shouldExit_shouldReturnFalseInitially() {
+        final Scanner scanner = new Scanner(System.in);
+        final GameLoop gameLoop = newGameLoop(scanner);
+
+        assertFalse(gameLoop.shouldExit(), "shouldExit should be false initially");
+    }
+
+    @Test
+    void playRound_shouldSetShouldExitTrue_whenUserEntersE() {
+        final Scanner scanner = new Scanner("e\n");
+        final GameLoop gameLoop = newGameLoop(scanner);
+
+        gameLoop.playRound();
+
+        assertTrue(gameLoop.shouldExit(), "shouldExit should be true after entering 'e'");
     }
 }

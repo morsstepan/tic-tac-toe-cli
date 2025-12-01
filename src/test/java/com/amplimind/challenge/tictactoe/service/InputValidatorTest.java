@@ -21,7 +21,7 @@ class InputValidatorTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"", "   ", "\t", "\n"})
+    @ValueSource(strings = { "", "   ", "\t", "\n" })
     void validateNotEmpty_shouldThrowOnBlank(String input) {
         assertThrows(InvalidInputException.class, () -> validator.validateNotEmpty(input));
     }
@@ -33,12 +33,12 @@ class InputValidatorTest {
 
     @Test
     void validateFormat_shouldPassOnValidFormat() {
-        String[] parts = {"1", "1"};
+        String[] parts = { "1", "1" };
         assertDoesNotThrow(() -> validator.validateFormat(parts));
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {0, 1, 3, 4})
+    @ValueSource(ints = { 0, 1, 3, 4 })
     void validateFormat_shouldThrowOnInvalidPartCount(int partCount) {
         String[] parts = new String[partCount];
         assertThrows(InvalidInputException.class, () -> validator.validateFormat(parts));
@@ -46,11 +46,11 @@ class InputValidatorTest {
 
     @ParameterizedTest
     @CsvSource({
-        "1, 1",
-        "1, 3",
-        "3, 1",
-        "3, 3",
-        "2, 2"
+            "1, 1",
+            "1, 3",
+            "3, 1",
+            "3, 3",
+            "2, 2"
     })
     void validateRange_shouldPassOnValidRange(int row, int col) {
         assertDoesNotThrow(() -> validator.validateRange(row, col));
@@ -58,28 +58,27 @@ class InputValidatorTest {
 
     @ParameterizedTest
     @CsvSource({
-        "0, 1",    // row below range
-        "4, 1",    // row above range
-        "1, 0",    // col below range
-        "1, 4",    // col above range
-        "-1, -1",  // both negative
-        "4, 4"     // both above range
+            "0, 1", // row below range
+            "4, 1", // row above range
+            "1, 0", // col below range
+            "1, 4", // col above range
+            "-1, -1", // both negative
+            "4, 4" // both above range
     })
     void validateRange_shouldThrowOnOutOfRange(int row, int col) {
         assertThrows(InvalidInputException.class, () -> validator.validateRange(row, col));
     }
 
     @Test
-    void validateRange_shouldIncludeValuesInErrorMessage() {
+    void validateRange_shouldThrowWithGenericMessage() {
         InvalidInputException exception = assertThrows(
-            InvalidInputException.class,
-            () -> validator.validateRange(4, 5)
-        );
-        assertTrue(exception.getMessage().contains("4") && exception.getMessage().contains("5"));
+                InvalidInputException.class,
+                () -> validator.validateRange(4, 5));
+        assertEquals("The inserted field is not valid. Try again:", exception.getMessage());
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"1", "2", "3", "10", "100"})
+    @ValueSource(strings = { "1", "2", "3", "10", "100" })
     void validateNumeric_shouldParseValidNumbers(String value) {
         int result = validator.validateNumeric(value);
         assertEquals(Integer.parseInt(value), result);
@@ -92,7 +91,7 @@ class InputValidatorTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"abc", "1.5", "1a", "a1", "1:1"})
+    @ValueSource(strings = { "abc", "1.5", "1a", "a1", "1:1" })
     void validateNumeric_shouldThrowOnNonNumeric(String value) {
         assertThrows(InvalidInputException.class, () -> validator.validateNumeric(value));
     }
@@ -100,10 +99,8 @@ class InputValidatorTest {
     @Test
     void validateNumeric_shouldThrowWithHelpfulMessage() {
         InvalidInputException exception = assertThrows(
-            InvalidInputException.class,
-            () -> validator.validateNumeric("abc")
-        );
+                InvalidInputException.class,
+                () -> validator.validateNumeric("abc"));
         assertTrue(exception.getMessage().contains("numbers"));
     }
 }
-

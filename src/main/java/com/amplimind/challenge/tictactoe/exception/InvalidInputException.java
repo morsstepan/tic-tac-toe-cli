@@ -1,14 +1,11 @@
 package com.amplimind.challenge.tictactoe.exception;
 
-/**
- * Thrown when user input is invalid (format, range, type, etc).
- */
 public class InvalidInputException extends GameException {
-    public InvalidInputException(String message) {
+    public InvalidInputException(final String message) {
         super(message);
     }
 
-    public InvalidInputException(String message, Throwable cause) {
+    public InvalidInputException(final String message, final Throwable cause) {
         super(message, cause);
     }
 }

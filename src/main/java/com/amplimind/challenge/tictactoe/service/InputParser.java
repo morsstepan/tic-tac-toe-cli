@@ -3,7 +3,7 @@ package com.amplimind.challenge.tictactoe.service;
 import com.amplimind.challenge.tictactoe.domain.Position;
 
 /**
- * Parses user input like "2:2" into a Position.
+ * Parses user input like nto a Position.
  */
 public final class InputParser {
     private static final String DELIMITER = ":";

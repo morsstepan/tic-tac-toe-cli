@@ -1,7 +1,7 @@
 package com.amplimind.challenge.tictactoe.domain;
 
 /**
- * Represents a mark on the Tic Tac Toe board: X, O, or EMPTY.
+ * Player (mark) on the Tic Tac Toe board: X, O, or EMPTY.
  */
 public enum Player {
     X('X'),
@@ -20,5 +20,15 @@ public enum Player {
 
     public boolean isEmpty() {
         return this == EMPTY;
+    }
+
+    public Player opponent() {
+        if (this == X) {
+            return O;
+        }
+        if (this == O) {
+            return X;
+        }
+        return EMPTY;
     }
 }

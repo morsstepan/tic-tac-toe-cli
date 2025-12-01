@@ -1,7 +1,7 @@
 package com.amplimind.challenge.tictactoe.domain;
 
 /**
- * Represents the Tic-Tac-Toe game board of fixed 3x3 size.
+ * Tic-Tac-Toe game board of fixed 3x3 size.
  */
 public class Board {
     private static final int ROWS_SIZE = 3;
