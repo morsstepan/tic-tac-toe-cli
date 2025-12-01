@@ -1,7 +1,7 @@
 package com.amplimind.challenge.tictactoe.service;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 import com.amplimind.challenge.tictactoe.domain.Position;
 import com.amplimind.challenge.tictactoe.exception.InvalidInputException;
 import org.junit.jupiter.api.Test;
@@ -23,18 +23,18 @@ class GameServiceTest {
     void placeMark_shouldPlaceXMarkAtPosition() {
         final Position position = new Position(0, 0);
 
-        gameService.placeMark(board, position, Player.X);
+        gameService.placeMark(board, position, Mark.X);
 
-        assertEquals('X', board.getCell(0, 0));
+        assertEquals(Mark.X, board.getCell(0, 0));
     }
 
     @Test
     void placeMark_shouldPlaceOMarkAtPosition() {
         final Position position = new Position(1, 1);
 
-        gameService.placeMark(board, position, Player.O);
+        gameService.placeMark(board, position, Mark.O);
 
-        assertEquals('O', board.getCell(1, 1));
+        assertEquals(Mark.O, board.getCell(1, 1));
     }
 
     @ParameterizedTest
@@ -51,11 +51,11 @@ class GameServiceTest {
     })
     void placeMark_shouldPlaceMarkAtAllPositions(int row, int col, String markStr) {
         final Position position = new Position(row, col);
-        final Player player = Player.valueOf(markStr);
+        final Mark mark = Mark.valueOf(markStr);
 
-        gameService.placeMark(board, position, player);
+        gameService.placeMark(board, position, mark);
 
-        assertEquals(player.mark(), board.getCell(row, col));
+        assertEquals(mark, board.getCell(row, col));
     }
 
     @Test
@@ -63,37 +63,36 @@ class GameServiceTest {
         final Position pos = new Position(0, 0);
 
         assertThrows(IllegalArgumentException.class,
-            () -> gameService.placeMark(null, pos, Player.X));
+            () -> gameService.placeMark(null, pos, Mark.X));
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"X", "O"})
+    @ValueSource(strings = { "X", "O" })
     void placeMark_shouldAcceptValidMarks(final String markStr) {
         final Position position = new Position(0, 0);
-        final Player player = Player.valueOf(markStr);
+        final Mark mark = Mark.valueOf(markStr);
 
-        assertDoesNotThrow(() -> gameService.placeMark(board, position, player),
-            "Should accept valid mark: " + player);
+        assertDoesNotThrow(() -> gameService.placeMark(board, position, mark),
+            "Should accept valid mark: " + mark);
     }
 
     @Test
     void placeMark_shouldThrowWhenCellOccupied() {
         final Position position = new Position(0, 0);
-        board.setCell(0, 0, Player.X.mark());
+        board.setCell(0, 0, Mark.X);
 
         assertThrows(InvalidInputException.class,
-            () -> gameService.placeMark(board, position, Player.O));
+            () -> gameService.placeMark(board, position, Mark.O));
     }
 
     @Test
     void placeMark_shouldThrowWhenCellOccupied_withHelpfulMessage() {
         final Position position = new Position(1, 1);
-        board.setCell(1, 1, Player.X.mark());
+        board.setCell(1, 1, Mark.X);
 
         final InvalidInputException exception = assertThrows(
             InvalidInputException.class,
-            () -> gameService.placeMark(board, position, Player.O)
-        );
+            () -> gameService.placeMark(board, position, Mark.O));
         assertTrue(exception.getMessage().contains("The inserted field is not valid. Try again"));
     }
 
@@ -102,7 +101,7 @@ class GameServiceTest {
         final Position position = new Position(0, 0);
         final int emptyCellsBefore = board.emptyCells();
 
-        gameService.placeMark(board, position, Player.X);
+        gameService.placeMark(board, position, Mark.X);
 
         assertEquals(emptyCellsBefore - 1, board.emptyCells());
     }
@@ -113,16 +112,13 @@ class GameServiceTest {
         final Position position2 = new Position(1, 1);
         final Position position3 = new Position(2, 2);
 
-        gameService.placeMark(board, position1, Player.X);
-        gameService.placeMark(board, position2, Player.O);
-        gameService.placeMark(board, position3, Player.X);
+        gameService.placeMark(board, position1, Mark.X);
+        gameService.placeMark(board, position2, Mark.O);
+        gameService.placeMark(board, position3, Mark.X);
 
-        assertEquals(Player.X.mark(), board.getCell(0, 0));
-        assertEquals(Player.O.mark(), board.getCell(1, 1));
-        assertEquals(Player.X.mark(), board.getCell(2, 2));
+        assertEquals(Mark.X, board.getCell(0, 0));
+        assertEquals(Mark.O, board.getCell(1, 1));
+        assertEquals(Mark.X, board.getCell(2, 2));
         assertEquals(6, board.emptyCells());
     }
 }
-
-
-

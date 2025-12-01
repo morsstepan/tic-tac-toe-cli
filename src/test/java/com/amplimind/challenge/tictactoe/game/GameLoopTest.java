@@ -1,8 +1,11 @@
-package com.amplimind.challenge.tictactoe.service;
+package com.amplimind.challenge.tictactoe.game;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Player;
-import com.amplimind.challenge.tictactoe.game.GameLoop;
+import com.amplimind.challenge.tictactoe.domain.Mark;
+import com.amplimind.challenge.tictactoe.service.GameService;
+import com.amplimind.challenge.tictactoe.service.InputParser;
+import com.amplimind.challenge.tictactoe.service.StatsTracker;
+import com.amplimind.challenge.tictactoe.service.WinChecker;
 import com.amplimind.challenge.tictactoe.ui.ConsoleUI;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,7 +47,7 @@ class GameLoopTest {
     }
 
     private GameLoop newGameLoop(final Scanner scanner) {
-        return new GameLoop(board, ui, inputParser, gameService, winChecker, statsTracker, scanner, Player.X);
+        return new GameLoop(board, ui, inputParser, gameService, winChecker, statsTracker, scanner, Mark.X);
     }
 
     @Test

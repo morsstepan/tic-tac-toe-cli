@@ -26,7 +26,7 @@ class BoardTest {
         final Board board = new Board();
         for (int r = 0; r < 3; r++) {
             for (int c = 0; c < 3; c++) {
-                assertEquals(' ', board.getCell(r, c));
+                assertEquals(Mark.EMPTY, board.getCell(r, c));
             }
         }
     }
@@ -46,9 +46,9 @@ class BoardTest {
     void setCell_shouldPlaceMarkAtAllPositions(int row, int col) {
         final Board board = new Board();
 
-        board.setCell(row, col, 'X');
+        board.setCell(row, col, Mark.X);
 
-        assertEquals('X', board.getCell(row, col),
+        assertEquals(Mark.X, board.getCell(row, col),
             "Should place X at position (" + row + "," + col + ")");
         assertEquals(8, board.emptyCells(),
             "Should have 8 empty cells after placing 1 mark");
@@ -66,7 +66,7 @@ class BoardTest {
         "2, 1, O",
         "2, 2, X"
     })
-    void setCell_shouldPlaceCorrectMarkAtPosition(int row, int col, char mark) {
+    void setCell_shouldPlaceCorrectMarkAtPosition(int row, int col, Mark mark) {
         final Board board = new Board();
 
         board.setCell(row, col, mark);
@@ -95,10 +95,9 @@ class BoardTest {
     })
     void isCellEmpty_shouldReturnFalseAfterPlacingMark(int row, int col) {
         final Board board = new Board();
-        board.setCell(row, col, 'X');
+        board.setCell(row, col, Mark.X);
 
         assertFalse(board.isCellEmpty(row, col),
             "Cell (" + row + "," + col + ") should not be empty after placing mark");
     }
 }
-

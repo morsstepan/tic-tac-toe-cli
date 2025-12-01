@@ -1,7 +1,7 @@
 package com.amplimind.challenge.tictactoe.game;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 import com.amplimind.challenge.tictactoe.service.GameService;
 import com.amplimind.challenge.tictactoe.service.InputParser;
 import com.amplimind.challenge.tictactoe.service.StatsTracker;
@@ -43,14 +43,14 @@ public class GameRunner {
         ui.displayMessage("Welcome to Tic-Tac-Toe CLI");
         ui.displayMessage("(Press 'p' anytime to see stats, 'e' to exit)");
 
-        Player nextStarter = Player.X;
+        Mark nextStarter = Mark.X;
         boolean continueGame = true;
 
         while (continueGame) {
             final GameLoop gameLoop = new GameLoop(
                     board, ui, inputParser, gameService, winChecker, statsTracker, scanner, nextStarter);
 
-            final Player loser = gameLoop.playRound();
+            final Mark loser = gameLoop.playRound();
 
             if (gameLoop.shouldExit()) {
                 break;
@@ -60,7 +60,7 @@ public class GameRunner {
 
             if (continueGame) {
                 board.reset();
-                nextStarter = (loser != Player.EMPTY) ? loser : Player.X;
+                nextStarter = (loser != Mark.EMPTY) ? loser : Mark.X;
             }
         }
 

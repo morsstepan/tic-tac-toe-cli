@@ -1,7 +1,7 @@
 package com.amplimind.challenge.tictactoe.ui;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 import com.amplimind.challenge.tictactoe.service.StatsTracker;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -58,15 +58,15 @@ class ConsoleUITest {
     @Test
     void displayBoard_fullBoard_shouldShowAllMarks() {
         final Board board = new Board();
-        board.setCell(0, 0, 'X');
-        board.setCell(0, 1, 'O');
-        board.setCell(0, 2, 'X');
-        board.setCell(1, 0, 'O');
-        board.setCell(1, 1, 'X');
-        board.setCell(1, 2, 'O');
-        board.setCell(2, 0, 'X');
-        board.setCell(2, 1, 'O');
-        board.setCell(2, 2, 'X');
+        board.setCell(0, 0, Mark.X);
+        board.setCell(0, 1, Mark.O);
+        board.setCell(0, 2, Mark.X);
+        board.setCell(1, 0, Mark.O);
+        board.setCell(1, 1, Mark.X);
+        board.setCell(1, 2, Mark.O);
+        board.setCell(2, 0, Mark.X);
+        board.setCell(2, 1, Mark.O);
+        board.setCell(2, 2, Mark.X);
 
         ui.displayBoard(board);
 
@@ -86,15 +86,15 @@ class ConsoleUITest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {1, 2, 3, 4, 5})
+    @ValueSource(ints = { 1, 2, 3, 4, 5 })
     void displayBoard_shouldDisplayMultipleMarks(int markCount) {
         final Board board = new Board();
-        char mark = 'X';
+        Mark mark = Mark.X;
         for (int i = 0; i < markCount; i++) {
             int row = i / 3;
             int col = i % 3;
             board.setCell(row, col, mark);
-            mark = (mark == 'X') ? 'O' : 'X';
+            mark = (mark == Mark.X) ? Mark.O : Mark.X;
         }
 
         ui.displayBoard(board);
@@ -111,7 +111,7 @@ class ConsoleUITest {
     @Test
     void displayBoard_shouldFormatMarkWithSpaces() {
         final Board board = new Board();
-        board.setCell(1, 1, 'X');
+        board.setCell(1, 1, Mark.X);
 
         ui.displayBoard(board);
 
@@ -121,7 +121,7 @@ class ConsoleUITest {
 
     @Test
     void displayWinner_shouldShowWinnerMessage() {
-        ui.displayWinner(Player.X);
+        ui.displayWinner(Mark.X);
 
         final String output = outputStream.toString();
         assertTrue(output.contains("X won"), "Should display winner message");
@@ -129,9 +129,9 @@ class ConsoleUITest {
 
     @Test
     void displayWinner_shouldWorkForBothMarks() {
-        ui.displayWinner(Player.X);
+        ui.displayWinner(Mark.X);
         outputStream.reset();
-        ui.displayWinner(Player.O);
+        ui.displayWinner(Mark.O);
 
         final String output = outputStream.toString();
         assertTrue(output.contains("O won"), "Should display O as winner");
@@ -156,7 +156,7 @@ class ConsoleUITest {
 
     @Test
     void displayPrompt_shouldPromptForInputForX() {
-        ui.displayPrompt(Player.X);
+        ui.displayPrompt(Mark.X);
 
         final String output = outputStream.toString();
         assertTrue(output.contains("X: Please enter the position of your mark"), "Should prompt for position");
@@ -165,7 +165,7 @@ class ConsoleUITest {
 
     @Test
     void displayPrompt_shouldPromptForInput() {
-        ui.displayPrompt(Player.X);
+        ui.displayPrompt(Mark.X);
 
         final String output = outputStream.toString();
         assertTrue(output.contains("X:"), "Should show current player");
@@ -176,9 +176,9 @@ class ConsoleUITest {
     @Test
     void displayStats_shouldShowBothWinCounts() {
         final StatsTracker stats = new StatsTracker();
-        stats.recordWin(Player.X);
-        stats.recordWin(Player.X);
-        stats.recordWin(Player.O);
+        stats.recordWin(Mark.X);
+        stats.recordWin(Mark.X);
+        stats.recordWin(Mark.O);
 
         ui.displayStats(stats);
 
@@ -203,9 +203,6 @@ class ConsoleUITest {
     @Test
     void clearScreen_shouldNotThrowException() {
         assertDoesNotThrow(() -> ui.clearScreen(),
-            "clearScreen should handle all platforms gracefully");
+                "clearScreen should handle all platforms gracefully");
     }
 }
-
-
-

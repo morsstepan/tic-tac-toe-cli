@@ -1,7 +1,7 @@
 package com.amplimind.challenge.tictactoe.ui;
 
 import com.amplimind.challenge.tictactoe.domain.Board;
-import com.amplimind.challenge.tictactoe.domain.Player;
+import com.amplimind.challenge.tictactoe.domain.Mark;
 import com.amplimind.challenge.tictactoe.service.StatsTracker;
 
 /**
@@ -30,16 +30,16 @@ public class ConsoleUI {
         System.out.println(message);
     }
 
-    public void displayPrompt(final Player currentPlayer) {
-        System.out.print(currentPlayer.mark() + ": Please enter the position of your mark (Row:Column): ");
+    public void displayPrompt(final Mark currentMark) {
+        System.out.print(currentMark.mark() + ": Please enter the position of your mark (Row:Column): ");
     }
 
     public void displayError(final String message) {
         System.out.println("Error! " + message);
     }
 
-    public void displayWinner(final Player player) {
-        System.out.println(player.mark() + " won.");
+    public void displayWinner(final Mark mark) {
+        System.out.println(mark.mark() + " won.");
     }
 
     public void displayDraw() {
