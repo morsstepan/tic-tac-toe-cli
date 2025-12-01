@@ -28,6 +28,9 @@ jacoco {
     toolVersion = "0.8.14"
 }
 
+tasks.run {
+    standardInput = System.`in`
+}
 
 tasks.test {
     useJUnitPlatform()
