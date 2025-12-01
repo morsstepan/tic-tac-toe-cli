@@ -3,8 +3,7 @@ package com.amplimind.challenge.tictactoe.service;
 import com.amplimind.challenge.tictactoe.domain.Player;
 
 /**
- * Tracks game statistics: wins for X and O.
- * Thread-safe implementation for potential future multi-threading.
+ * Tracks game statistics
  */
 public class StatsTracker {
 

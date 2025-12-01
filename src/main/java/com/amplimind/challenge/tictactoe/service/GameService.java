@@ -6,7 +6,7 @@ import com.amplimind.challenge.tictactoe.domain.Position;
 import com.amplimind.challenge.tictactoe.exception.InvalidInputException;
 
 /**
- * Encapsulates game operations on the Board.
+ * Service for game operations on the Board.
  */
 public class GameService {
 

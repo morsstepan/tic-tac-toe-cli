@@ -41,11 +41,6 @@ public final class ConsoleBoardBuilder {
         return sb.toString();
     }
 
-    /* * Appends a single row of the board to the StringBuilder.
-     * @param sb the StringBuilder to append to
-     * @param board the Tic-Tac-Toe board
-     * @param row the row index to append
-     */
     private void appendRow(StringBuilder sb, Board board, int row) {
         for (int c = 0; c < board.getCols(); c++) {
             sb.append(CELL_EMPTY);
