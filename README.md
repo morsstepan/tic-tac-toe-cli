@@ -4,8 +4,7 @@ A test driven implementation of the classic Tic-Tac-Toe game for the command lin
 
 ## Main focus
 
-- Clean separation of concerns
-- A type-safe domain model
+- Separation of concerns
 - Test-driven development
 - Readable and maintainable Java code
 - Zero external dependencies
@@ -32,7 +31,7 @@ You can run the application directly using the Gradle wrapper:
 ### Using the included Script
 
 ```bash
-`./run_game.sh`
+./run_game.sh
 ````
 
 ### Building a JAR
@@ -52,7 +51,7 @@ java -jar build/libs/tic-tac-toe-cli.jar
 ## Testing
 
 I tried to follow a TDD approach while building this project.
-Most logic is covered by focused unit tests, plus one integration test that exercises full game flow.
+Unit tests are written, plus one integration test that checks the full game flow.
 
 ### Run All Tests
 
@@ -78,20 +77,21 @@ To check for code style violations (Checkstyle):
 
 ## Architecture & Design Notes 
 
-Before starting, I considered implementing this in Go (my go-to for CLI tools), but I chose Java to better demonstrate TDD and code quality patterns.
+Before starting, I considered implementing this in Go (I usually develop CLI tools in this language),
+but since I had little experience with TDD in this ecosystem, I went with Java so I can better demonstrate TDD and code quality patterns.
 
-I aimed to keep the implementation simple while ensuring a clean separation of concerns. 
-It has been a while since I built a console app in Java, so I focused on sticking to core principles.
+I aimed to keep the implementation as simple as possible, while ensuring a clean separation of concerns. 
+It has also been a while since I built a console app in Java, so I decided to focus on the core principles without adding unnecessary complexity.
 
-Throughout the process, I was tempted (many times!) to add dependencies like Lombok to reduce boilerplating (getters & setters can be pain :D), 
+Throughout the process, I was tempted (many times!) to add dependencies like Lombok to reduce boilerplating (it can be pain 😄), 
 but I decided to keep it pure Java to keep the setup as simple as possible.
 
 The application is structured into the following packages:
 
-- `domain`: Core business entities (`Board`, `Mark`, `Position`). Pure Java, no dependencies.
-- `service`: Game logic and orchestration (`GameService`, `WinChecker`, `StatsTracker`).
-- `ui`: Console interaction (`ConsoleUI`, `ConsoleBoardBuilder`).
-- `game`: Main game loop control (`GameLoop`, `GameRunner`).
+- `domain`: Core business entities (`Board`, `Mark`, `Position`)
+- `service`: Game logic and orchestration (`GameService`, `WinChecker`, `StatsTracker`)
+- `ui`: Console interaction (`ConsoleUI`, `ConsoleBoardBuilder`)
+- `game`: Main game loop control (`GameLoop`, `GameRunner`)
 
 ## Future Improvements
 
