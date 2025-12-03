@@ -104,5 +104,3 @@ If I were to continue working on this project, here are some things I would add:
 ## Author
 
 Developed by Stepan, @morsstepan on Github.
-
-Implemented as part of the Amplimind coding challenge.

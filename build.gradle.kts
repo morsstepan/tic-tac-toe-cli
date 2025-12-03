@@ -26,7 +26,7 @@ java {
 }
 
 application {
-    mainClass = "com.amplimind.challenge.tictactoe.App"
+    mainClass = "com.morsstepan.challenge.tictactoe.App"
 }
 
 jacoco {
